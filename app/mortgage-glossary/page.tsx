@@ -6,6 +6,9 @@ import { T } from "@/lib/i18n/T";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { DEFAULT_OG_IMAGE, absoluteUrl, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo/site";
 import { GLOSSARY_TERMS } from "@/data/glossaryTerms";
+import { GlossaryTerms } from "@/components/knowledge/GlossaryTerms";
+import { FacePhoto } from "@/components/ui/FacePhoto";
+import { PEOPLE } from "@/data/people";
 
 const GLOSSARY_FAQ = GLOSSARY_TERMS.map((term) => ({
   question: `What is ${term.dt}?`,
@@ -16,26 +19,12 @@ const DESCRIPTION =
   "A plain-language guide to Canadian mortgages, from pre-approval to renewal, with the key terms, rules, costs, and decisions explained in one place.";
 
 export const metadata: Metadata = {
-  title: "Mortgage Glossary & Knowledge Hub | Royal Den Capital",
+  title: "Mortgage Glossary | Royal Den Capital",
   description: DESCRIPTION,
   alternates: { canonical: absoluteUrl("/mortgage-glossary/") },
-  openGraph: { title: "Mortgage Glossary & Knowledge Hub | Royal Den Capital", description: DESCRIPTION, url: absoluteUrl("/mortgage-glossary/"), images: [DEFAULT_OG_IMAGE] },
-  twitter: { title: "Mortgage Glossary & Knowledge Hub | Royal Den Capital", description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
+  openGraph: { title: "Mortgage Glossary | Royal Den Capital", description: DESCRIPTION, url: absoluteUrl("/mortgage-glossary/"), images: [DEFAULT_OG_IMAGE] },
+  twitter: { title: "Mortgage Glossary | Royal Den Capital", description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
 };
-
-const INDEX_LINKS: Array<{ href: string; key: string; fallback: string }> = [
-  { href: "#start", key: "gl_idx_start", fallback: "Start Here" },
-  { href: "#process", key: "gl_idx_process", fallback: "Buying Process" },
-  { href: "#qualification", key: "gl_idx_qualification", fallback: "Qualification" },
-  { href: "#down-payment", key: "gl_idx_downpayment", fallback: "Down Payment" },
-  { href: "#products", key: "gl_idx_products", fallback: "Mortgage Types" },
-  { href: "#rates", key: "gl_idx_rates", fallback: "Rates & Payments" },
-  { href: "#costs", key: "gl_idx_costs", fallback: "Costs" },
-  { href: "#renewal-refinance", key: "gl_idx_renewal", fallback: "Renewal & Refinance" },
-  { href: "#broker", key: "gl_idx_broker", fallback: "Working With a Broker" },
-  { href: "#glossary", key: "gl_idx_glossary", fallback: "Glossary" },
-  { href: "#sources", key: "gl_idx_sources", fallback: "Sources" },
-];
 
 const FLOW_STEPS = [
   { n: 1, tKey: "gl_flow_1_t", t: "Budget", dKey: "gl_flow_1_d", d: "Income, debts, down payment, comfort level" },
@@ -156,13 +145,6 @@ const SOURCES = [
   { href: "https://www.fsrao.ca/consumers/mortgage-brokering/working-mortgage-professional", text: "FSRA - Working with a mortgage professional in Ontario" },
 ];
 
-const CTA_HELP_ITEMS = [
-  { key: "gl_cta_li1", text: "Purchase approval and pre-approval strategy." },
-  { key: "gl_cta_li2", text: "Renewal offers and lender switching options." },
-  { key: "gl_cta_li3", text: "Refinance, HELOC, equity takeout, and debt consolidation scenarios." },
-  { key: "gl_cta_li4", text: "Self-employed, newcomer, private, alternative, and complex files." },
-];
-
 function ListItem({
   strongKey,
   strong,
@@ -210,43 +192,31 @@ export default function MortgageGlossaryPage() {
               <T k="gl_h1">Mortgage Glossary</T>
             </h1>
             <p className="hero-lead mx-auto">
-              <T k="gl_lead">
-                A plain-language guide to Canadian mortgages, from pre-approval to renewal, with the key terms, rules,
-                costs, and decisions explained in one place.
+              <T k="gl_lead_short">
+                Mortgage terms in plain language, plus a step-by-step guide.
               </T>
-            </p>
-            <p className="mx-auto" style={{ maxWidth: 700 }}>
-              Looking for deeper dives on specific topics? Visit the{" "}
-              <Link href="/knowledge-hub/" style={{ color: "var(--rdc-gold)", fontWeight: 700 }}>
-                Knowledge Hub
-              </Link>{" "}
-              for in-depth articles on the stress test, CMHC insurance, renewals, and more.
             </p>
           </div>
         </section>
 
         <section className="knowledge-section">
           <div className="container-xl">
-            <div className="knowledge-layout">
-              <aside className="knowledge-index" aria-label="Mortgage knowledge sections">
-                <strong>
-                  <T k="gl_idx_on_page">On this page</T>
-                </strong>
-                {INDEX_LINKS.map((link) => (
-                  <a href={link.href} key={link.href}>
-                    <T k={link.key}>{link.fallback}</T>
-                  </a>
-                ))}
-              </aside>
-
+            <div className="glossary-page">
               <div className="knowledge-content">
-                <section id="start" className="knowledge-block">
-                  <p className="section-kicker">
-                    <T k="gl_start_kicker">Start Here</T>
-                  </p>
-                  <h2>
-                    <T k="gl_start_h2">What a mortgage really is</T>
-                  </h2>
+                <section id="glossary">
+                  <GlossaryTerms />
+                </section>
+
+                <h2 className="guide-heading">
+                  <T k="gl_guide_h2">Mortgage Guide</T>
+                </h2>
+                <details id="start" className="guide-topic knowledge-block">
+                  <summary>
+                    <h3>
+                      <T k="gl_start_h2">What a mortgage really is</T>
+                    </h3>
+                    <i className="bi bi-chevron-down" aria-hidden="true" />
+                  </summary>
                   <p>
                     <T k="gl_start_p1">
                       A mortgage is a loan secured by real estate. You borrow money to buy, refinance, or access
@@ -284,15 +254,15 @@ export default function MortgageGlossaryPage() {
                       <ListItem key={item.strongKey} strongKey={item.strongKey} strong={item.strong} restKey={item.restKey} rest={item.rest} />
                     ))}
                   </ul>
-                </section>
+                </details>
 
-                <section id="process" className="knowledge-block">
-                  <p className="section-kicker">
-                    <T k="gl_process_kicker">Buying Process</T>
-                  </p>
-                  <h2>
-                    <T k="gl_process_h2">How the mortgage process works</T>
-                  </h2>
+                <details id="process" className="guide-topic knowledge-block">
+                  <summary>
+                    <h3>
+                      <T k="gl_process_h2">How the mortgage process works</T>
+                    </h3>
+                    <i className="bi bi-chevron-down" aria-hidden="true" />
+                  </summary>
                   <ol className="knowledge-steps">
                     {PROCESS_STEPS.map((step) => (
                       <li key={step.hKey}>
@@ -314,15 +284,15 @@ export default function MortgageGlossaryPage() {
                       </li>
                     ))}
                   </ol>
-                </section>
+                </details>
 
-                <section id="qualification" className="knowledge-block">
-                  <p className="section-kicker">
-                    <T k="gl_qual_kicker">Qualification</T>
-                  </p>
-                  <h2>
-                    <T k="gl_qual_h2">How lenders decide what you can borrow</T>
-                  </h2>
+                <details id="qualification" className="guide-topic knowledge-block">
+                  <summary>
+                    <h3>
+                      <T k="gl_qual_h2">How lenders decide what you can borrow</T>
+                    </h3>
+                    <i className="bi bi-chevron-down" aria-hidden="true" />
+                  </summary>
                   <p>
                     <T k="gl_qual_p">
                       Mortgage qualification is a risk review. Lenders look at whether you can repay the mortgage,
@@ -404,15 +374,15 @@ export default function MortgageGlossaryPage() {
                       <T k="gl_qr_floor">5.25% Floor</T>
                     </div>
                   </div>
-                </section>
+                </details>
 
-                <section id="down-payment" className="knowledge-block">
-                  <p className="section-kicker">
-                    <T k="gl_dp_kicker">Down Payment</T>
-                  </p>
-                  <h2>
-                    <T k="gl_dp_h2">Down payment rules and mortgage insurance</T>
-                  </h2>
+                <details id="down-payment" className="guide-topic knowledge-block">
+                  <summary>
+                    <h3>
+                      <T k="gl_dp_h2">Down payment rules and mortgage insurance</T>
+                    </h3>
+                    <i className="bi bi-chevron-down" aria-hidden="true" />
+                  </summary>
                   <p>
                     <T k="gl_dp_p">
                       Your down payment affects the mortgage amount, insurance requirement, lender options, and
@@ -475,15 +445,15 @@ export default function MortgageGlossaryPage() {
                       and payment.
                     </T>
                   </p>
-                </section>
+                </details>
 
-                <section id="products" className="knowledge-block">
-                  <p className="section-kicker">
-                    <T k="gl_prod_kicker">Mortgage Types</T>
-                  </p>
-                  <h2>
-                    <T k="gl_prod_h2">Choosing the right mortgage structure</T>
-                  </h2>
+                <details id="products" className="guide-topic knowledge-block">
+                  <summary>
+                    <h3>
+                      <T k="gl_prod_h2">Choosing the right mortgage structure</T>
+                    </h3>
+                    <i className="bi bi-chevron-down" aria-hidden="true" />
+                  </summary>
                   <p>
                     <T k="gl_prod_p">
                       The best mortgage is not always the lowest posted rate. The right structure depends on how long
@@ -596,15 +566,15 @@ export default function MortgageGlossaryPage() {
                       />
                     ))}
                   </ul>
-                </section>
+                </details>
 
-                <section id="rates" className="knowledge-block">
-                  <p className="section-kicker">
-                    <T k="gl_rates_kicker">Rates &amp; Payments</T>
-                  </p>
-                  <h2>
-                    <T k="gl_rates_h2">What affects your mortgage payment</T>
-                  </h2>
+                <details id="rates" className="guide-topic knowledge-block">
+                  <summary>
+                    <h3>
+                      <T k="gl_rates_h2">What affects your mortgage payment</T>
+                    </h3>
+                    <i className="bi bi-chevron-down" aria-hidden="true" />
+                  </summary>
                   <p>
                     <T k="gl_rates_p">
                       Your payment is shaped by the amount borrowed, interest rate, amortization, payment frequency,
@@ -652,15 +622,15 @@ export default function MortgageGlossaryPage() {
                       because you pay a little more each year.
                     </T>
                   </p>
-                </section>
+                </details>
 
-                <section id="costs" className="knowledge-block">
-                  <p className="section-kicker">
-                    <T k="gl_costs_kicker">Costs</T>
-                  </p>
-                  <h2>
-                    <T k="gl_costs_h2">Costs to plan for beyond the down payment</T>
-                  </h2>
+                <details id="costs" className="guide-topic knowledge-block">
+                  <summary>
+                    <h3>
+                      <T k="gl_costs_h2">Costs to plan for beyond the down payment</T>
+                    </h3>
+                    <i className="bi bi-chevron-down" aria-hidden="true" />
+                  </summary>
                   <p>
                     <T k="gl_costs_p">
                       Many buyers budget for the down payment but forget cash needed at closing and after moving in.
@@ -674,15 +644,15 @@ export default function MortgageGlossaryPage() {
                       <ListItem key={item.strongKey} strongKey={item.strongKey} strong={item.strong} restKey={item.restKey} rest={item.rest} />
                     ))}
                   </ul>
-                </section>
+                </details>
 
-                <section id="renewal-refinance" className="knowledge-block">
-                  <p className="section-kicker">
-                    <T k="gl_rr_kicker">Renewal &amp; Refinance</T>
-                  </p>
-                  <h2>
-                    <T k="gl_rr_h2">What to do when you already own the property</T>
-                  </h2>
+                <details id="renewal-refinance" className="guide-topic knowledge-block">
+                  <summary>
+                    <h3>
+                      <T k="gl_rr_h2">What to do when you already own the property</T>
+                    </h3>
+                    <i className="bi bi-chevron-down" aria-hidden="true" />
+                  </summary>
 
                   <h3>
                     <T k="gl_rr_renewal_h3">Mortgage renewal</T>
@@ -756,15 +726,18 @@ export default function MortgageGlossaryPage() {
                       </div>
                     </div>
                   </div>
-                </section>
+                </details>
 
-                <section id="broker" className="knowledge-block">
-                  <p className="section-kicker">
-                    <T k="gl_broker_kicker">Working With a Broker</T>
-                  </p>
-                  <h2>
-                    <T k="gl_broker_h2">What a licensed mortgage professional should help you understand</T>
-                  </h2>
+                <details id="broker" className="guide-topic knowledge-block">
+                  <summary>
+                    <h3>
+                      <T k="gl_broker_h2">What a licensed mortgage professional should help you understand</T>
+                    </h3>
+                    <i className="bi bi-chevron-down" aria-hidden="true" />
+                  </summary>
+                  <div className="text-photo">
+                    <FacePhoto photo={PEOPLE.advisorClient} />
+                  </div>
                   <p>
                     <T k="gl_broker_p">
                       In Ontario, mortgage brokerages, brokers, agents, and administrators are regulated by FSRA
@@ -794,42 +767,15 @@ export default function MortgageGlossaryPage() {
                       </li>
                     ))}
                   </ul>
-                </section>
+                </details>
 
-                <section id="glossary" className="knowledge-block">
-                  <p className="section-kicker">
-                    <T k="gl_glossary_kicker">Glossary</T>
-                  </p>
-                  <h2>
-                    <T k="gl_glossary_h2">Mortgage terms explained clearly</T>
-                  </h2>
-                  <dl className="glossary-list">
-                    {GLOSSARY_TERMS.map((term) => (
-                      <div key={term.dtKey}>
-                        <dt>
-                          {term.href ? (
-                            <Link href={term.href}>
-                              <T k={term.dtKey}>{term.dt}</T>
-                            </Link>
-                          ) : (
-                            <T k={term.dtKey}>{term.dt}</T>
-                          )}
-                        </dt>
-                        <dd>
-                          <T k={term.ddKey}>{term.dd}</T>
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-
-                <section id="sources" className="knowledge-block sources-block">
-                  <p className="section-kicker">
-                    <T k="gl_sources_kicker">Source-Based Guidance</T>
-                  </p>
-                  <h2>
-                    <T k="gl_sources_h2">Where this guide is grounded</T>
-                  </h2>
+                <details id="sources" className="guide-topic knowledge-block sources-block">
+                  <summary>
+                    <h3>
+                      <T k="gl_sources_h2">Where this guide is grounded</T>
+                    </h3>
+                    <i className="bi bi-chevron-down" aria-hidden="true" />
+                  </summary>
                   <p>
                     <T k="gl_sources_p">
                       This page is written for client education and is not legal, tax, or lending approval advice.
@@ -846,7 +792,7 @@ export default function MortgageGlossaryPage() {
                       </li>
                     ))}
                   </ul>
-                </section>
+                </details>
               </div>
             </div>
           </div>
@@ -855,6 +801,9 @@ export default function MortgageGlossaryPage() {
         <section className="business-support knowledge-cta">
           <div className="container-xl">
             <div className="row align-items-center g-5">
+              <div className="col-lg-5">
+                <FacePhoto photo={PEOPLE.advisorsPhone} />
+              </div>
               <div className="col-lg-7">
                 <h2>
                   <T k="gl_cta_h2">Still have questions about your exact mortgage situation?</T>
@@ -868,20 +817,6 @@ export default function MortgageGlossaryPage() {
                 <Link className="btn btn-gold btn-lg" href="/apply/">
                   <T k="common_nav_lets_talk">Let&apos;s Talk</T>
                 </Link>
-              </div>
-              <div className="col-lg-5">
-                <div className="knowledge-help-list">
-                  <h3>
-                    <T k="gl_cta_review_h3">We can help you review:</T>
-                  </h3>
-                  <ul>
-                    {CTA_HELP_ITEMS.map((item) => (
-                      <li key={item.key}>
-                        <T k={item.key}>{item.text}</T>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </div>
             </div>
           </div>

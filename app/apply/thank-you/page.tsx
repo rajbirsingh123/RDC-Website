@@ -3,6 +3,8 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { T } from "@/lib/i18n/T";
 import { DEFAULT_OG_IMAGE, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo/site";
+import { FacePhoto } from "@/components/ui/FacePhoto";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION = "Thanks for applying to Royal Den Capital -- an advisor will follow up shortly.";
 
@@ -29,6 +31,7 @@ export default function ApplyThankYouPage() {
         <section className="apply-section">
           <div className="container-xl">
             <div className="apply-wizard text-center">
+              <FacePhoto photo={PEOPLE.teamCelebrating} />
               <i className="bi bi-check-circle-fill" style={{ fontSize: 56, color: "var(--rdc-blue)" }} />
               <h1 style={{ marginTop: 18 }}>
                 <T k="ty_h1">Thanks &ndash; you&apos;re all set.</T>

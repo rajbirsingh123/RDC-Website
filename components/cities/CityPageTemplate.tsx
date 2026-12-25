@@ -1,8 +1,12 @@
+import { GOOGLE_PROFILE_HREF } from "@/data/footer";
 import Link from "next/link";
 import { RevealMain } from "@/components/ui/RevealMain";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
-import type { CityPageData } from "@/data/cities";
+import { CITIES, type CityPageData } from "@/data/cities";
+import { BannerVideo } from "@/components/ui/BannerVideo";
+import { FacePhoto } from "@/components/ui/FacePhoto";
+import { personPhotoAt } from "@/data/people";
 
 export function CityPageTemplate({ data }: { data: CityPageData }) {
   const faqItems = data.faq.map((item, index) => ({
@@ -16,6 +20,7 @@ export function CityPageTemplate({ data }: { data: CityPageData }) {
   return (
     <RevealMain id={`city-${data.slug}`}>
       <section className="page-hero">
+        <BannerVideo name="boardroom" />
         <div className="container-xl text-center">
           <p className="section-kicker">
             Mortgage Broker · {data.region}
@@ -52,10 +57,13 @@ export function CityPageTemplate({ data }: { data: CityPageData }) {
           <div className="section-heading text-center">
             <h2>{data.market.heading}</h2>
           </div>
-          <div className="mx-auto" style={{ maxWidth: 860 }}>
-            {data.market.paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
+          <div className="text-with-media">
+            <div>
+              {data.market.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+            <FacePhoto photo={personPhotoAt(CITIES.findIndex((city) => city.slug === data.slug) + 3)} />
           </div>
         </div>
       </section>
@@ -77,12 +85,13 @@ export function CityPageTemplate({ data }: { data: CityPageData }) {
               </Link>
             </div>
             <div className="col-lg-6">
+              <FacePhoto photo={personPhotoAt(CITIES.findIndex((city) => city.slug === data.slug))} />
               <div className="contact-card" style={{ position: "static" }}>
                 <p className="section-kicker">Royal Den Capital</p>
-                <h2>Talk to a licensed Ontario mortgage broker</h2>
+                <h2>Talk to a licensed Ontario mortgage brokerage</h2>
                 <p>
                   Compare lender options for your {data.name} property with a brokerage licensed across Ontario
-                  (Mortgage Alliance Lic. No. 10530, FSRA Mortgage Agent Lic. No. M25002134).
+                  (Royal Den Capital Brokerage Lic. No. 13877).
                 </p>
                 <div className="contact-line">
                   <i className="bi bi-telephone-fill" />
@@ -95,7 +104,7 @@ export function CityPageTemplate({ data }: { data: CityPageData }) {
                 <div className="contact-line">
                   <i className="bi bi-geo-alt-fill" />
                   <a
-                    href="https://www.google.com/maps/place/Unit+1,+2483+Burnhamthorpe+Rd+W,+Oakville,+ON+L6M+4H1/"
+                    href={GOOGLE_PROFILE_HREF}
                     target="_blank"
                     rel="noreferrer"
                   >

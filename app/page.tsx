@@ -1,7 +1,12 @@
+import { GOOGLE_PROFILE_HREF } from "@/data/footer";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ApproachSteps } from "@/components/home/ApproachSteps";
+import { PaymentEstimator } from "@/components/home/PaymentEstimator";
+import { GoalFinder } from "@/components/home/GoalFinder";
 import { HomeHero } from "@/components/home/HomeHero";
 import { RatesIntroSection } from "@/components/home/RatesIntroSection";
+import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { RevealMain } from "@/components/ui/RevealMain";
 import { CountUp } from "@/components/ui/CountUp";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
@@ -11,21 +16,22 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { T, THtml } from "@/lib/i18n/T";
 import { HOME_FAQ } from "@/data/homeFaq";
 import { DEFAULT_OG_IMAGE, absoluteUrl, faqPageJsonLd, financialServiceJsonLd, websiteJsonLd } from "@/lib/seo/site";
+import { FacePhoto } from "@/components/ui/FacePhoto";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION =
-  "Ontario mortgage broker comparing Canada's top lenders for better rates and faster approvals — home purchases, renewals, refinancing, and business financing.";
+  "Ontario mortgage brokerage (Lic No. 13877) comparing options from banks, credit unions, and alternative lenders — home purchases, renewals, refinancing, and business financing.";
 
 export const metadata: Metadata = {
-  title: "Best Mortgage Broker in Ontario | Royal Den Capital",
+  title: "Mortgage Brokerage in Ontario | Royal Den Capital",
   description: DESCRIPTION,
   alternates: { canonical: absoluteUrl("/") },
-  openGraph: { title: "Best Mortgage Broker in Ontario | Royal Den Capital", description: DESCRIPTION, url: absoluteUrl("/"), images: [DEFAULT_OG_IMAGE] },
-  twitter: { title: "Best Mortgage Broker in Ontario | Royal Den Capital", description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
+  openGraph: { title: "Mortgage Brokerage in Ontario | Royal Den Capital", description: DESCRIPTION, url: absoluteUrl("/"), images: [DEFAULT_OG_IMAGE] },
+  twitter: { title: "Mortgage Brokerage in Ontario | Royal Den Capital", description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
 };
 
 const HOME_ORGANIZATION_JSON_LD = {
   ...financialServiceJsonLd(),
-  alternateName: "Royal Den Capital Ltd.",
   logo: absoluteUrl("/assets/rdc-logo.png"),
   image: absoluteUrl("/assets/og-image.jpg"),
   description: DESCRIPTION,
@@ -73,15 +79,17 @@ export default function HomePage() {
       <RevealMain id="home">
         <HomeHero />
 
+        <GoalFinder />
+
         <RatesIntroSection />
 
         <section className="funding-band">
           <div className="container-xl">
             <div className="row g-4 align-items-center text-center text-lg-start">
-              <div className="col-lg-4">
+              <div className="col-lg-2 text-lg-center">
                 <img src="/assets/rdc-logo.png" alt="Royal Den Capital" className="band-logo" />
               </div>
-              <div className="col-lg-6">
+              <div className="col-lg-8">
                 <p className="funding-total">
                   <T k="home_funding_total">$4 Billion in Funded Deals</T>
                 </p>
@@ -90,7 +98,7 @@ export default function HomePage() {
                 </h2>
               </div>
               <div className="col-lg-2">
-                <Link href="/contact-us/" className="btn btn-dark w-100">
+                <Link href="/contact-us/" className="btn btn-gold btn-lg w-100">
                   <T k="home_contact_us_btn">Contact us</T>
                 </Link>
               </div>
@@ -98,136 +106,18 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="partners-section">
-          <div className="container-xl">
-            <div className="section-heading text-center">
-              <p className="section-kicker">
-                <T k="home_partners_kicker">Empowering growth through trusted capital</T>
-              </p>
-              <h2>
-                <T k="home_partners_title">Lending Partners</T>
-              </h2>
-            </div>
-            <div className="partner-strip marquee">
-              <div className="marquee-track">
-                <img src="/assets/partner-3.png" alt="Scotiabank" />
-                <img src="/assets/partner-4.png" alt="TD Bank" />
-                <img src="/assets/rbc.png" alt="RBC Royal Bank" />
-                <img src="/assets/bmo.svg" alt="BMO" />
-                <img src="/assets/cibc.svg" alt="CIBC" />
-                <img src="/assets/national-bank.svg" alt="National Bank of Canada" />
-                <img src="/assets/partner-1.png" alt="Home Trust" />
-                <img src="/assets/partner-2.png" alt="Oppono Lending Company" />
-                <img src="/assets/partner-5.png" alt="Hosper Mortgage" />
-                <img src="/assets/partner-6.png" alt="Atrium" />
-                <img src="/assets/partner-3.png" alt="" aria-hidden="true" />
-                <img src="/assets/partner-4.png" alt="" aria-hidden="true" />
-                <img src="/assets/rbc.png" alt="" aria-hidden="true" />
-                <img src="/assets/bmo.svg" alt="" aria-hidden="true" />
-                <img src="/assets/cibc.svg" alt="" aria-hidden="true" />
-                <img src="/assets/national-bank.svg" alt="" aria-hidden="true" />
-                <img src="/assets/partner-1.png" alt="" aria-hidden="true" />
-                <img src="/assets/partner-2.png" alt="" aria-hidden="true" />
-                <img src="/assets/partner-5.png" alt="" aria-hidden="true" />
-                <img src="/assets/partner-6.png" alt="" aria-hidden="true" />
-              </div>
-            </div>
-          </div>
-        </section>
+        <ServicesOverview />
 
-        <section className="services-section" id="mortgages">
-          <div className="container-xl">
-            <div className="section-heading text-center">
-              <p className="section-kicker">
-                <T k="home_services_kicker">Explore business loans, venture capital, and equity solutions all in one place</T>
-              </p>
-              <h2>
-                <T k="home_services_title">Royal Den Capital Services</T>
-              </h2>
-            </div>
-            <div className="service-link-grid">
-              <Link href="/full-service-mortgage-solution/">
-                <i className="bi bi-briefcase-fill" />
-                <span>
-                  <T k="footer_business_loans">Business Loans</T>
-                </span>
-              </Link>
-              <Link href="/full-service-mortgage-solution/">
-                <i className="bi bi-pie-chart-fill" />
-                <span>
-                  <T k="footer_equity_financing">Equity Financing</T>
-                </span>
-              </Link>
-              <Link href="/full-service-mortgage-solution/">
-                <i className="bi bi-rocket-takeoff-fill" />
-                <span>
-                  <T k="footer_venture_capital">Venture Capital</T>
-                </span>
-              </Link>
-              <Link href="/full-service-mortgage-solution/">
-                <i className="bi bi-bank" />
-                <span>
-                  <T k="footer_sba_loans">SBA Loans</T>
-                </span>
-              </Link>
-              <Link href="/full-service-mortgage-solution/">
-                <i className="bi bi-house-heart-fill" />
-                <span>
-                  <T k="home_service_home_mortgage">Home Mortgage</T>
-                </span>
-              </Link>
-              <Link href="/full-service-mortgage-solution/">
-                <i className="bi bi-cash-coin" />
-                <span>
-                  <T k="home_service_refinancing_equity">Refinancing &amp; Equity</T>
-                </span>
-              </Link>
-              <Link href="/full-service-mortgage-solution/">
-                <i className="bi bi-house-check-fill" />
-                <span>
-                  <T k="home_service_preapproval">Mortgage Pre-Approval</T>
-                </span>
-              </Link>
-              <Link href="/full-service-mortgage-solution/">
-                <i className="bi bi-layers-fill" />
-                <span>
-                  <T k="common_mortgage_debt_consolidation">Debt Consolidation</T>
-                </span>
-              </Link>
-              <Link href="/mortgages/home-equity-line-credit/">
-                <i className="bi bi-credit-card-2-front-fill" />
-                <span>
-                  <T k="home_service_line_of_credit">Line of Credit</T>
-                </span>
-              </Link>
-              <Link href="/mortgages/commercial-mortgages/">
-                <i className="bi bi-building" />
-                <span>
-                  <T k="home_service_commercial_mortgages">Commercial Mortgages</T>
-                </span>
-              </Link>
-              <Link href="/mortgages/first-home-buyers/">
-                <i className="bi bi-key-fill" />
-                <span>
-                  <T k="home_service_first_time_buyer">First Time Home Buyer</T>
-                </span>
-              </Link>
-              <Link href="/mortgages/construction-financing/">
-                <i className="bi bi-tools" />
-                <span>
-                  <T k="home_service_construction_financing">Construction Financing</T>
-                </span>
-              </Link>
-            </div>
-          </div>
-        </section>
+        <PaymentEstimator />
+
+        <ApproachSteps />
 
         <section className="why-section">
           <div className="container-xl">
             <div className="row align-items-center g-5">
               <div className="col-lg-6">
                 <div className="image-stat image-stat-left">
-                  <img src="/assets/why-office.jpg" alt="Royal Den Capital consultation space" />
+                  <FacePhoto photo={PEOPLE.advisorSmiling} />
                   <div className="stat-float">
                     <CountUp to={95} suffix="%" />
                     <span>
@@ -237,7 +127,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="col-lg-6">
-                <p className="section-kicker">
+                <p className="section-kicker section-kicker-lg">
                   <T k="home_why_kicker">Why Choose Royal Den Capital?</T>
                 </p>
                 <h2>
@@ -323,7 +213,7 @@ export default function HomePage() {
         <section className="mortgage-services">
           <div className="container-xl">
             <div className="section-heading text-center">
-              <p className="section-kicker">
+              <p className="section-kicker section-kicker-lg">
                 <T k="home_faq_kicker">Common Questions</T>
               </p>
               <h2>
@@ -333,7 +223,10 @@ export default function HomePage() {
                 <T k="home_faq_desc">Quick answers to the questions we hear most from home buyers and business owners.</T>
               </p>
             </div>
-            <FaqAccordion id="homeFaqAccordion" items={HOME_FAQ} maxWidth={920} />
+            <div className="faq-with-photo">
+              <FacePhoto photo={PEOPLE.advisorsPhone} />
+              <FaqAccordion id="homeFaqAccordion" items={HOME_FAQ} maxWidth={920} />
+            </div>
           </div>
         </section>
 
@@ -349,6 +242,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="col-lg-5">
+                <FacePhoto photo={PEOPLE.advisorThumbsUp} />
                 <aside className="contact-card">
                   <p className="section-kicker">
                     <T k="home_contact_kicker">We&apos;re here to help</T>
@@ -369,7 +263,7 @@ export default function HomePage() {
                   <div className="contact-line">
                     <i className="bi bi-geo-alt-fill" />
                     <a
-                      href="https://www.google.com/maps/place/Unit+1,+2483+Burnhamthorpe+Rd+W,+Oakville,+ON+L6M+4H1/"
+                      href={GOOGLE_PROFILE_HREF}
                       target="_blank"
                       rel="noreferrer"
                     >

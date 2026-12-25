@@ -4,6 +4,8 @@ import { AffordabilityCalculator } from "@/components/calculators/AffordabilityC
 import { JsonLd } from "@/components/seo/JsonLd";
 import { T } from "@/lib/i18n/T";
 import { DEFAULT_OG_IMAGE, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo/site";
+import { TalkBand } from "@/components/ui/TalkBand";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION =
   "Estimate your mortgage affordability, maximum home price, monthly payment, mortgage insurance, and monthly housing expenses with Royal Den Capital.";
@@ -51,6 +53,7 @@ export default function MortgageAffordabilityCalculatorPage() {
             <AffordabilityCalculator />
           </div>
         </section>
+        <TalkBand photo={PEOPLE.advisorsPhone} />
       </RevealMain>
     </>
   );

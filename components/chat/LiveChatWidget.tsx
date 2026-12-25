@@ -199,7 +199,7 @@ export function LiveChatWidget() {
   return (
     <section className={rootClassName} aria-label="Royal Den Capital live chat assistant">
       <div className="chat-attention" aria-hidden="true">
-        <img src="/assets/rdc-lion-wave-chat.gif" alt="" />
+        <img src="/assets/ardy-wave.webp" alt="" />
         <div className="chat-typing-bubble">
           <span />
           <span />
@@ -232,7 +232,7 @@ export function LiveChatWidget() {
           <div className="chat-messages" role="log" aria-live="polite" ref={messagesRef}>
             {state.messages.map((message, index) => (
               <div key={index} className={`chat-message ${message.sender === "user" ? "from-user" : "from-bot"}`}>
-                <span>{message.sender === "user" ? "You" : "RD Capital Assistant"}</span>
+                <span>{message.sender === "user" ? "You" : "Royal Den Capital Assistant"}</span>
                 <p>{message.text}</p>
               </div>
             ))}

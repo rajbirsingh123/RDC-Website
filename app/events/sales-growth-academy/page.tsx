@@ -4,9 +4,11 @@ import { EventDetailMain } from "@/components/events/EventDetailMain";
 import { CountUp } from "@/components/ui/CountUp";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo/site";
+import { TalkBand } from "@/components/ui/TalkBand";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION =
-  "Royal Den Capital and Cashly hosted the Sales Growth Academy — sales training, lender insight, and growth-minded culture for mortgage professionals.";
+  "Royal Den Capital hosted the Sales Growth Academy — sales training, lender insight, and growth-minded culture for mortgage professionals.";
 
 export const metadata: Metadata = {
   title: "Sales Growth Academy Recap | Royal Den Capital",
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
     title: "Sales Growth Academy Recap | Royal Den Capital",
     description: DESCRIPTION,
     url: absoluteUrl("/events/sales-growth-academy/"),
-    images: [{ url: absoluteUrl("/assets/events-sales-growth-academy-og.jpg") }],
+    images: [{ url: absoluteUrl("/assets/royal-den-event-og.jpg") }],
   },
   twitter: { title: "Sales Growth Academy Recap | Royal Den Capital", description: DESCRIPTION },
 };
@@ -26,12 +28,12 @@ const EVENT_JSON_LD = {
   "@type": "Event",
   name: "Sales Growth Academy",
   description:
-    "Royal Den Capital partnered with Cashly to host the Sales Growth Academy, a half-day session for mortgage professionals covering sales training, lender insight, and growth-minded culture.",
+    "Royal Den Capital hosted the Sales Growth Academy, a half-day session for mortgage professionals covering sales training, lender insight, and growth-minded culture.",
   startDate: "2026-08-29T13:00:00-04:00",
   endDate: "2026-08-29T18:00:00-04:00",
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-  image: [absoluteUrl("/assets/events-sales-growth-academy-og.jpg")],
+  image: [absoluteUrl("/assets/royal-den-event-og.jpg")],
   location: {
     "@type": "Place",
     name: "Royal Den Capital",
@@ -44,15 +46,15 @@ const EVENT_JSON_LD = {
       addressCountry: "CA",
     },
   },
-  organizer: [{ "@id": `${absoluteUrl("/")}#organization` }, { "@type": "Organization", name: "Cashly", url: "https://cashlytechservices.com" }],
+  organizer: { "@id": `${absoluteUrl("/")}#organization` },
 };
 
 const TIMELINE = [
-  { time: "1:00 PM", h: "Doors Open & Welcome", p: "Guests checked in and settled in ahead of opening remarks from RD Capital and Cashly leadership." },
+  { time: "1:00 PM", h: "Doors Open & Welcome", p: "Guests checked in and settled in ahead of opening remarks from Royal Den Capital leadership." },
   { time: "Early Afternoon", h: "Sales Growth Training", p: "A hands-on session on structuring conversations, handling objections, and closing with confidence." },
-  { time: "Mid-Afternoon", h: "RD Capital × Cashly Partnership Address", p: "Leadership from both sides spoke on where lending expertise meets modern growth tools." },
+  { time: "Mid-Afternoon", h: "Royal Den Capital Leadership Address", p: "Leadership spoke on where lending expertise meets modern growth tools." },
   { time: "Late Afternoon", h: "Roundtable & Networking", p: "Smaller group conversations gave attendees room to ask questions and trade notes with peers." },
-  { time: "6:00 PM", h: "Closing Remarks & Next Steps", p: "The academy wrapped with a look at what's next for RD Capital's growth-minded community." },
+  { time: "6:00 PM", h: "Closing Remarks & Next Steps", p: "The academy wrapped with a look at what's next for Royal Den Capital's growth-minded community." },
 ];
 
 export default function SalesGrowthAcademyPage() {
@@ -72,7 +74,7 @@ export default function SalesGrowthAcademyPage() {
         <section className="event-hero">
           <video
             className="event-hero-bg-blur"
-            poster="/assets/events-sales-growth-academy-invite-poster.jpg"
+            poster="/assets/royal-den-event-invite-poster.jpg"
             autoPlay
             muted
             loop
@@ -80,19 +82,19 @@ export default function SalesGrowthAcademyPage() {
             preload="metadata"
             aria-hidden="true"
           >
-            <source src="/assets/events-sales-growth-academy-invite.mp4" type="video/mp4" />
+            <source src="/assets/royal-den-event-invite.mp4" type="video/mp4" />
           </video>
           <video
             className="event-hero-bg"
-            poster="/assets/events-sales-growth-academy-invite-poster.jpg"
+            poster="/assets/royal-den-event-invite-poster.jpg"
             autoPlay
             muted
             loop
             playsInline
             preload="metadata"
-            aria-label="Royal Den Capital, in partnership with Cashly, presents the Sales Growth Academy"
+            aria-label="Royal Den Capital presents the Sales Growth Academy"
           >
-            <source src="/assets/events-sales-growth-academy-invite.mp4" type="video/mp4" />
+            <source src="/assets/royal-den-event-invite.mp4" type="video/mp4" />
           </video>
           <div className="event-hero-overlay" aria-hidden="true" />
           <div className="container-xl">
@@ -108,7 +110,7 @@ export default function SalesGrowthAcademyPage() {
                   Sales Growth Academy
                 </li>
               </ol>
-              <p className="section-kicker">RD Capital × Cashly Present</p>
+              <p className="section-kicker">Royal Den Capital Presents</p>
               <h1>Sales Growth Academy</h1>
               <p className="event-hero-lead">The story of one afternoon that raised the bar.</p>
 
@@ -127,7 +129,7 @@ export default function SalesGrowthAcademyPage() {
                   <span className="event-glass-divider" aria-hidden="true" />
                   <span>
                     <i className="bi bi-people-fill" />
-                    RD Capital × Cashly leadership
+                    Royal Den Capital leadership
                   </span>
                 </div>
               </div>
@@ -150,15 +152,14 @@ export default function SalesGrowthAcademyPage() {
                 <span className="event-chapter-label" data-chapter-index="1" data-chapter-name="The Why">
                   Chapter One — The Why
                 </span>
-                <h2>Why RD Capital built the Sales Growth Academy</h2>
+                <h2>Why Royal Den Capital built the Sales Growth Academy</h2>
                 <p className="lead">
                   Royal Den Capital has spent more than 25 years helping mortgage professionals close with
-                  confidence. Partnering with Cashly, we built a half-day academy to hand that experience straight
+                  confidence. We built a half-day academy to hand that experience straight
                   to the people doing the selling.
                 </p>
                 <p>
-                  Cashly joined as our growth and technology partner for the day, pairing RD Capital&apos;s lending
-                  expertise with a sharper, more modern lens on building a mortgage business — from the pitch to
+                  The day paired Royal Den Capital&apos;s lending expertise with a sharper, more modern lens on building a mortgage business — from the pitch to
                   the pipeline.
                 </p>
                 <div className="event-point-row" aria-label="What the academy covered">
@@ -176,10 +177,10 @@ export default function SalesGrowthAcademyPage() {
               <div className="col-lg-5">
                 <div className="career-teaser-points" style={{ margin: 0 }}>
                   <span>
-                    <i className="bi bi-check-circle-fill" /> Hosted at RD Capital&apos;s GTA Office
+                    <i className="bi bi-check-circle-fill" /> Hosted at Royal Den Capital&apos;s GTA Office
                   </span>
                   <span>
-                    <i className="bi bi-check-circle-fill" /> Led jointly by RD Capital and Cashly leadership
+                    <i className="bi bi-check-circle-fill" /> Led by Royal Den Capital leadership
                   </span>
                   <span>
                     <i className="bi bi-check-circle-fill" /> Built for agents who take performance seriously
@@ -205,10 +206,10 @@ export default function SalesGrowthAcademyPage() {
             <div className="event-photo-grid">
               <div className="event-photo-card">
                 <img src="/assets/rdc-growth-event-room.jpeg" alt="Royal Den Capital event room set up for the Sales Growth Academy" loading="lazy" />
-                <span className="event-photo-caption">The room fills in ahead of the RD Capital × Cashly welcome.</span>
+                <span className="event-photo-caption">The room fills in ahead of the welcome.</span>
               </div>
               <div className="event-photo-card">
-                <img src="/assets/rdc-growth-event-training.jpeg" alt="Mortgage professionals attending Sales Growth Academy training" loading="lazy" />
+                <img src="/assets/royal-den-event-training.jpeg" alt="Mortgage professionals attending Sales Growth Academy training" loading="lazy" />
                 <span className="event-photo-caption">Hands-on training carried the middle stretch of the afternoon.</span>
               </div>
             </div>
@@ -241,13 +242,13 @@ export default function SalesGrowthAcademyPage() {
               <span className="event-chapter-label" data-chapter-index="4" data-chapter-name="Leadership on Stage">
                 Chapter Four — Leadership on Stage
               </span>
-              <h2>Two teams, one message: sell with confidence.</h2>
+              <h2>One message: sell with confidence.</h2>
               <p>
-                Sales Growth Academy was led jointly by Royal Den Capital and Cashly leadership, pairing 25+ years
-                of mortgage and lending experience with a growth and technology point of view.
+                Sales Growth Academy was led by Royal Den Capital leadership, drawing on 25+ years of mortgage and
+                lending experience.
               </p>
             </div>
-            <div className="event-speaker-grid">
+            <div className="event-speaker-grid" style={{ maxWidth: 620, marginInline: "auto" }}>
               <div className="event-speaker-card">
                 <div className="event-speaker-icon">
                   <i className="bi bi-bank2" />
@@ -255,18 +256,8 @@ export default function SalesGrowthAcademyPage() {
                 <h3>Royal Den Capital Leadership</h3>
                 <p>Brought the lending playbook — how to structure files, read the market, and build a mortgage business that lasts.</p>
                 <Link href="/about-us/">
-                  More on RD Capital <i className="bi bi-arrow-right" />
+                  More on Royal Den Capital <i className="bi bi-arrow-right" />
                 </Link>
-              </div>
-              <div className="event-speaker-card">
-                <div className="event-speaker-icon">
-                  <i className="bi bi-graph-up-arrow" />
-                </div>
-                <h3>Cashly Leadership</h3>
-                <p>Brought the growth and technology lens — sharper tools and sharper positioning for agents building their pipeline.</p>
-                <a href="https://cashlytechservices.com" target="_blank" rel="noopener noreferrer">
-                  Visit Cashly <i className="bi bi-arrow-right" />
-                </a>
               </div>
             </div>
           </div>
@@ -304,7 +295,7 @@ export default function SalesGrowthAcademyPage() {
           <div className="container-xl d-flex flex-wrap align-items-center justify-content-between gap-4">
             <div>
               <h2>Want in on the next Sales Growth Academy?</h2>
-              <p>Be the first to know when RD Capital and Cashly announce the next session — training, lender insight, and a room full of people who take growth seriously.</p>
+              <p>Be the first to know when Royal Den Capital announces the next session — training, lender insight, and a room full of people who take growth seriously.</p>
             </div>
             <form className="newsletter-form" action="https://formsubmit.co/info@royaldencapital.ca" method="POST">
               <input type="hidden" name="_subject" value="Sales Growth Academy - notify me next time" />
@@ -328,7 +319,7 @@ export default function SalesGrowthAcademyPage() {
                 All Events <i className="bi bi-grid-fill" />
               </Link>
               <Link href="/careers/">
-                <i className="bi bi-briefcase-fill" /> Explore Careers at RD Capital
+                <i className="bi bi-briefcase-fill" /> Explore Careers at Royal Den Capital
               </Link>
               <Link href="/apply/">
                 <i className="bi bi-chat-dots-fill" /> Let&apos;s Talk
@@ -339,6 +330,7 @@ export default function SalesGrowthAcademyPage() {
             </div>
           </div>
         </section>
+        <TalkBand photo={PEOPLE.teamMeeting} />
       </EventDetailMain>
     </>
   );

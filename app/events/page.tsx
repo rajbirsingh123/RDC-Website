@@ -3,6 +3,8 @@ import Link from "next/link";
 import { RevealMain } from "@/components/ui/RevealMain";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo/site";
+import { TalkBand } from "@/components/ui/TalkBand";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION =
   "Training sessions, growth academies, and community moments from Royal Den Capital and our partners — see what's been happening and what's next.";
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
     title: "Events | Royal Den Capital",
     description: DESCRIPTION,
     url: absoluteUrl("/events/"),
-    images: [{ url: absoluteUrl("/assets/events-sales-growth-academy-og.jpg") }],
+    images: [{ url: absoluteUrl("/assets/royal-den-event-og.jpg") }],
   },
   twitter: { title: "Events | Royal Den Capital", description: DESCRIPTION },
 };
@@ -27,15 +29,15 @@ export default function EventsPage() {
       <RevealMain id="events" className="events-page events-hub-page">
         <section className="events-hub-hero">
           <div className="events-hub-hero-slideshow" aria-hidden="true">
-            <img src="/assets/rdc-growth-event-training.jpeg" alt="" loading="eager" />
+            <img src="/assets/royal-den-event-training.jpeg" alt="" loading="eager" />
             <img src="/assets/rdc-growth-event-room.jpeg" alt="" loading="eager" />
           </div>
           <div className="events-hub-hero-overlay" aria-hidden="true" />
           <div className="container-xl">
             <p className="section-kicker">Royal Den Capital</p>
             <h1>Events</h1>
-            <p className="events-hub-lead">Training sessions, growth academies, and community moments from RD Capital and our partners.</p>
-            <div className="careers-facts" aria-label="What RD Capital events cover">
+            <p className="events-hub-lead">Training sessions, growth academies, and community moments from Royal Den Capital and our partners.</p>
+            <div className="careers-facts" aria-label="What Royal Den Capital events cover">
               <span>
                 <i className="bi bi-graph-up-arrow" /> Sales Training
               </span>
@@ -64,7 +66,7 @@ export default function EventsPage() {
             <article className="event-featured">
               <Link className="event-featured-media" href="/events/sales-growth-academy/">
                 <img
-                  src="/assets/rdc-growth-event-training.jpeg"
+                  src="/assets/royal-den-event-training.jpeg"
                   alt="Mortgage professionals attending the Royal Den Capital Sales Growth Academy training session"
                   loading="lazy"
                   style={{ objectPosition: "center 64%" }}
@@ -78,13 +80,13 @@ export default function EventsPage() {
                 <h3>
                   <Link href="/events/sales-growth-academy/">Sales Growth Academy</Link>
                 </h3>
-                <p>RD Capital and Cashly brought mortgage professionals together for six hours of sales training, lender insight, and growth-minded conversation.</p>
+                <p>Royal Den Capital brought mortgage professionals together for six hours of sales training, lender insight, and growth-minded conversation.</p>
                 <div className="event-featured-points">
                   <span>
                     <i className="bi bi-graph-up-arrow" /> Sales Growth Training
                   </span>
                   <span>
-                    <i className="bi bi-bank" /> RD Capital × Cashly Partnership Address
+                    <i className="bi bi-bank" /> Royal Den Capital Leadership Address
                   </span>
                   <span>
                     <i className="bi bi-people-fill" /> Roundtable &amp; Networking
@@ -108,10 +110,10 @@ export default function EventsPage() {
           <div className="container-xl d-flex flex-wrap align-items-center justify-content-between gap-4">
             <div>
               <h2>Want to know about the next event?</h2>
-              <p>Be the first to hear when RD Capital and our partners announce the next training session or growth academy.</p>
+              <p>Be the first to hear when Royal Den Capital and our partners announce the next training session or growth academy.</p>
             </div>
             <form className="newsletter-form" action="https://formsubmit.co/info@royaldencapital.ca" method="POST">
-              <input type="hidden" name="_subject" value="RD Capital Events - notify me next time" />
+              <input type="hidden" name="_subject" value="Royal Den Capital Events - notify me next time" />
               <input type="hidden" name="_template" value="table" />
               <input type="hidden" name="_captcha" value="false" />
               <input className="form-control form-control-lg" type="text" name="name" placeholder="Name" required />
@@ -122,6 +124,7 @@ export default function EventsPage() {
             </form>
           </div>
         </section>
+        <TalkBand photo={PEOPLE.teamCelebrating} />
       </RevealMain>
     </>
   );

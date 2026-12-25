@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { ChangeEvent } from "react";
+import { RangeSlider } from "@/components/ui/RangeSlider";
 import { T, useT } from "@/lib/i18n/T";
 import {
   buildAmortizationRows,
@@ -53,10 +53,6 @@ const PROVINCE_OPTIONS: Array<{ value: string; key: string; fallback: string }> 
   { value: "SK", key: "pc_prov_sk", fallback: "Saskatchewan" },
 ];
 
-const toNumber = (value: string) => Number(value) || 0;
-const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
-const round1 = (value: number) => Math.round(value * 10) / 10;
-
 /**
  * Ported from the legacy site's advanced payment calculator (script.js
  * `updateAdvancedPaymentCalculator`). Same inputs/outputs/defaults; the math
@@ -66,9 +62,12 @@ const round1 = (value: number) => Math.round(value * 10) / 10;
  */
 export function PaymentCalculator() {
   const t = useT();
+  const yearsLabel = (options: Array<{ value: number; key: string; fallback: string }>, years: number) => {
+    const option = options.find((item) => item.value === years);
+    return option ? t(option.key, option.fallback) : String(years);
+  };
 
   const [propertyValue, setPropertyValue] = useState(500000);
-  const [downPayment, setDownPayment] = useState(100000);
   const [downPaymentPercent, setDownPaymentPercent] = useState(20);
   const [interestRate, setInterestRate] = useState(5);
   const [term, setTerm] = useState(5);
@@ -77,38 +76,8 @@ export function PaymentCalculator() {
   const [province, setProvince] = useState("ON");
   const [isToronto, setIsToronto] = useState(false);
 
-  // Property value drives the down payment $/% pair the same way the legacy
-  // handler does: clamp the existing $ amount to the new home price, then
-  // recompute the % field from that clamped amount.
-  const handlePropertyValueChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const homePrice = Math.max(toNumber(event.target.value), 0);
-    const clampedDown = clamp(downPayment, 0, homePrice);
-    setPropertyValue(homePrice);
-    setDownPayment(clampedDown);
-    setDownPaymentPercent(homePrice > 0 ? round1((clampedDown / homePrice) * 100) : 0);
-  };
-
-  // Editing the $ field recomputes the % field (rounded to 1 decimal, same as
-  // the legacy `Number.isInteger(...) ? String(...) : toFixed(1)` display rule).
-  const handleDownPaymentChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const clamped = clamp(toNumber(event.target.value), 0, propertyValue);
-    setDownPayment(clamped);
-    setDownPaymentPercent(propertyValue > 0 ? round1((clamped / propertyValue) * 100) : 0);
-  };
-
-  // Editing the % field is the reverse direction: it drives the $ field, and
-  // (matching the legacy code) keeps the typed percent's own precision rather
-  // than rounding it — only the derived $ amount gets rounded to a whole dollar.
-  const handleDownPaymentPercentChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const clampedPct = clamp(toNumber(event.target.value), 0, 100);
-    const newDown = Math.round(Math.min(propertyValue * (clampedPct / 100), propertyValue));
-    setDownPaymentPercent(clampedPct);
-    setDownPayment(newDown);
-  };
-
-  const handleInterestRateChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setInterestRate(Math.max(toNumber(event.target.value), 0));
-  };
+  // The down payment is kept as a share of the home price, so it follows the price slider.
+  const downPayment = Math.round((propertyValue * downPaymentPercent) / 100);
 
   // ---- Derive results every render (equivalent to the old recompute call) ----
   const homePrice = Math.max(propertyValue, 0);
@@ -117,7 +86,7 @@ export function PaymentCalculator() {
   const amortizationYears = amortization || 25;
 
   const baseLoan = Math.max(homePrice - downPayment, 0);
-  const insurance = estimateMortgageInsurance(homePrice, downPayment);
+  const insurance = estimateMortgageInsurance(homePrice, downPayment, amortizationYears > 25);
   const totalLoan = baseLoan + insurance;
   const monthlyPrincipalInterest = mortgagePayment(totalLoan, annualRate, amortizationYears, 12);
   const frequencyInfo = paymentFrequencyDetails(frequency, monthlyPrincipalInterest);
@@ -145,80 +114,49 @@ export function PaymentCalculator() {
           </h3>
         </div>
         <div className="calc-field-grid">
-          <div className="field-full">
-            <label className="form-label" htmlFor="paymentPropertyValue">
-              <T k="pc_property_value">Property Value</T>
-            </label>
-            <input
-              id="paymentPropertyValue"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              step={1000}
-              value={propertyValue}
-              onChange={handlePropertyValueChange}
-            />
-          </div>
-          <div>
-            <label className="form-label" htmlFor="paymentDownPayment">
-              <T k="pc_down_payment">Down Payment</T>
-            </label>
-            <input
-              id="paymentDownPayment"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              step={1000}
-              value={downPayment}
-              onChange={handleDownPaymentChange}
-            />
-          </div>
-          <div>
-            <label className="form-label" htmlFor="paymentDownPaymentPercent">
-              <T k="pc_down_payment_pct">Down Payment %</T>
-            </label>
-            <input
-              id="paymentDownPaymentPercent"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              max={100}
-              step={0.1}
-              value={downPaymentPercent}
-              onChange={handleDownPaymentPercentChange}
-            />
-          </div>
-          <div className="field-full">
-            <label className="form-label" htmlFor="paymentInterestRate">
-              <T k="pc_interest_rate">Interest Rate</T>
-            </label>
-            <input
-              id="paymentInterestRate"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              step={0.01}
-              value={interestRate}
-              onChange={handleInterestRateChange}
-            />
-          </div>
-          <div>
-            <label className="form-label" htmlFor="paymentTerm">
-              <T k="pc_term">Mortgage Term</T>
-            </label>
-            <select
-              id="paymentTerm"
-              className="form-select form-select-lg"
-              value={term}
-              onChange={(event) => setTerm(toNumber(event.target.value))}
-            >
-              {TERM_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {t(option.key, option.fallback)}
-                </option>
-              ))}
-            </select>
-          </div>
+          <RangeSlider
+            id="paymentPropertyValue"
+            label={t("pc_property_value", "Property Value")}
+            value={propertyValue}
+            display={formatMoney(propertyValue)}
+            min={100000}
+            max={3000000}
+            step={5000}
+            className="field-full"
+            onChange={setPropertyValue}
+          />
+          <RangeSlider
+            id="paymentDownPayment"
+            label={t("pc_down_payment", "Down Payment")}
+            value={downPaymentPercent}
+            display={`${downPaymentPercent}% (${formatMoney(downPayment)})`}
+            min={5}
+            max={80}
+            step={0.5}
+            className="field-full"
+            onChange={setDownPaymentPercent}
+          />
+          <RangeSlider
+            id="paymentInterestRate"
+            label={t("pc_interest_rate", "Interest Rate")}
+            value={interestRate}
+            display={`${interestRate.toFixed(2)}%`}
+            min={1}
+            max={12}
+            step={0.05}
+            className="field-full"
+            onChange={setInterestRate}
+          />
+          <RangeSlider
+            id="paymentTerm"
+            label={t("pc_term", "Mortgage Term")}
+            value={term}
+            display={yearsLabel(TERM_OPTIONS, term)}
+            min={1}
+            max={5}
+            step={1}
+            onChange={setTerm}
+          />
           <div>
             <label className="form-label" htmlFor="paymentRateType">
               <T k="pc_rate_type">Rate Type</T>
@@ -230,23 +168,16 @@ export function PaymentCalculator() {
               <option value="variable">{t("pc_variable", "Variable")}</option>
             </select>
           </div>
-          <div>
-            <label className="form-label" htmlFor="paymentAmortization">
-              <T k="pc_amortization">Amortization</T>
-            </label>
-            <select
-              id="paymentAmortization"
-              className="form-select form-select-lg"
-              value={amortization}
-              onChange={(event) => setAmortization(toNumber(event.target.value))}
-            >
-              {AMORTIZATION_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {t(option.key, option.fallback)}
-                </option>
-              ))}
-            </select>
-          </div>
+          <RangeSlider
+            id="paymentAmortization"
+            label={t("pc_amortization", "Amortization")}
+            value={amortization}
+            display={yearsLabel(AMORTIZATION_OPTIONS, amortization)}
+            min={15}
+            max={30}
+            step={5}
+            onChange={setAmortization}
+          />
           <div>
             <label className="form-label" htmlFor="paymentFrequency">
               <T k="pc_freq">Payment Frequency</T>

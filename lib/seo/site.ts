@@ -6,7 +6,7 @@ export const ORG_CONTACT = {
   phone: "+1-905-609-1818",
   phoneHref: "tel:19056091818",
   email: "info@royaldencapital.ca",
-  license: "Lic No: M25002134, Mortgage Alliance ON Lic No. 10530",
+  license: "Royal Den Capital Brokerage Lic No. 13877",
 };
 
 export function absoluteUrl(path: string): string {
@@ -45,13 +45,8 @@ export function financialServiceJsonLd() {
     identifier: [
       {
         "@type": "PropertyValue",
-        propertyID: "FSRA Mortgage Agent Licence",
-        value: "M25002134",
-      },
-      {
-        "@type": "PropertyValue",
-        propertyID: "Mortgage Alliance Brokerage Licence (Ontario)",
-        value: "10530",
+        propertyID: "Royal Den Capital Brokerage Licence (Ontario)",
+        value: "13877",
       },
     ],
     areaServed: [
@@ -61,8 +56,8 @@ export function financialServiceJsonLd() {
     sameAs: [
       "https://instagram.com/royaldencapital",
       "https://www.linkedin.com/in/royal-den-capital-57753943a/",
-      "https://www.mortgagealliance.com/en/",
     ],
+    memberOf: { "@type": "Organization", name: "Mortgage Alliance", url: "https://www.mortgagealliance.com/en/" },
   };
 }
 

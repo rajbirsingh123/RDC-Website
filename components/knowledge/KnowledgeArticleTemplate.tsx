@@ -1,8 +1,11 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { RevealMain } from "@/components/ui/RevealMain";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
-import type { ArticleBlock, KnowledgeHubArticle } from "@/data/knowledgeHubArticles";
+import { KNOWLEDGE_HUB_ARTICLES, type ArticleBlock, type KnowledgeHubArticle } from "@/data/knowledgeHubArticles";
+import { FacePhoto } from "@/components/ui/FacePhoto";
+import { personPhotoAt } from "@/data/people";
 
 function formatDate(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-CA", {
@@ -48,6 +51,10 @@ function Block({ block, index }: { block: ArticleBlock; index: number }) {
 }
 
 export function KnowledgeArticleTemplate({ article }: { article: KnowledgeHubArticle }) {
+  const articleIndex = KNOWLEDGE_HUB_ARTICLES.findIndex((item) => item.slug === article.slug);
+  // The photo sits beside the first paragraph from the middle of the article onwards.
+  const photoAt = article.body.findIndex((block, index) => index >= article.body.length / 2 && block.type === "p");
+
   return (
     <RevealMain id={`kh-${article.slug}`}>
       <section className="page-hero knowledge-hero">
@@ -85,7 +92,14 @@ export function KnowledgeArticleTemplate({ article }: { article: KnowledgeHubArt
           <div className="mx-auto" style={{ maxWidth: 820 }}>
             <div className="knowledge-block">
               {article.body.map((block, index) => (
-                <Block block={block} index={index} key={index} />
+                <Fragment key={index}>
+                  {index === photoAt ? (
+                    <div className="text-photo">
+                      <FacePhoto photo={personPhotoAt(articleIndex + 3)} />
+                    </div>
+                  ) : null}
+                  <Block block={block} index={index} />
+                </Fragment>
               ))}
             </div>
 
@@ -128,7 +142,10 @@ export function KnowledgeArticleTemplate({ article }: { article: KnowledgeHubArt
       <section className="business-support knowledge-cta">
         <div className="container-xl">
           <div className="row align-items-center g-5">
-            <div className="col-lg-7">
+            <div className="col-lg-4">
+              <FacePhoto photo={personPhotoAt(articleIndex)} />
+            </div>
+            <div className="col-lg-4">
               <h2>Have a question about your own mortgage file?</h2>
               <p>
                 Every situation has details a general article can&apos;t fully cover. Royal Den Capital can help
@@ -138,7 +155,7 @@ export function KnowledgeArticleTemplate({ article }: { article: KnowledgeHubArt
                 Let&apos;s Talk
               </Link>
             </div>
-            <div className="col-lg-5">
+            <div className="col-lg-4">
               <div className="knowledge-help-list">
                 <h3>More from the Knowledge Hub</h3>
                 <ul>

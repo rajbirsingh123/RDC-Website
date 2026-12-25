@@ -4,7 +4,7 @@ import { BankPostedRatesBlock } from "@/components/home/BankPostedRatesBlock";
 
 export function RatesIntroSection() {
   return (
-    <section className="rates-intro">
+    <section className="rates-intro" id="rates">
       <div className="container-xl">
         <BankPostedRatesBlock />
       </div>

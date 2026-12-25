@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { ApplyWizard } from "@/components/forms/ApplyWizard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DEFAULT_OG_IMAGE, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo/site";
+import { TalkBand } from "@/components/ui/TalkBand";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION = "Answer a few quick questions and Royal Den Capital will follow up with financing options built around your goals.";
 
@@ -23,6 +25,7 @@ export default function ApplyPage() {
             <ApplyWizard />
           </div>
         </section>
+        <TalkBand photo={PEOPLE.advisorThumbsUp} call />
       </main>
     </>
   );

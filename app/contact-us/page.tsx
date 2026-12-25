@@ -1,3 +1,4 @@
+import { GOOGLE_PROFILE_HREF } from "@/data/footer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RevealMain } from "@/components/ui/RevealMain";
@@ -6,6 +7,9 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { T, THtml } from "@/lib/i18n/T";
 import { DEFAULT_OG_IMAGE, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo/site";
+import { BannerVideo } from "@/components/ui/BannerVideo";
+import { FacePhoto } from "@/components/ui/FacePhoto";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION =
   "Contact Royal Den Capital for a free mortgage or business funding consultation. Call 905-609-1818 or email info@royaldencapital.ca.";
@@ -52,6 +56,7 @@ export default function ContactUsPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact Us", path: "/contact-us/" }])} />
       <RevealMain id="contact-us">
         <section className="page-hero contact-hero">
+          <BannerVideo name="client-meeting" />
           <div className="container-xl text-center">
             <h1>
               <T k="cu_h1">Contact Us</T>
@@ -78,34 +83,39 @@ export default function ContactUsPage() {
         </section>
 
         <section className="simple-page-section" style={{ paddingBottom: 0 }}>
-          <div className="container-xl text-center">
-            <p className="section-kicker">
-              <T k="cu_expert_kicker">Expert Advice with a Client-First Mindset</T>
-            </p>
-            <h2>
-              <T k="cu_expert_h2">Your next mortgage conversation starts here.</T>
-            </h2>
-            <p className="mx-auto" style={{ maxWidth: 760 }}>
-              <T k="cu_expert_p">
-                Whether you are buying, renewing, refinancing, using home equity, or exploring a commercial file, our
-                team can help you understand the options and next steps clearly.
-              </T>
-            </p>
-            <div className="contact-quick-links" aria-label="Quick contact options">
-              <a href="tel:19056091818">
-                <i className="bi bi-telephone-fill" />
-                <span>905-609-1818</span>
-              </a>
-              <a href="mailto:info@royaldencapital.ca">
-                <i className="bi bi-envelope-fill" />
-                <span>info@royaldencapital.ca</span>
-              </a>
-              <Link href="/apply/">
-                <i className="bi bi-file-earmark-text-fill" />
-                <span>
-                  <T k="cu_start_app">Start Application</T>
-                </span>
-              </Link>
+          <div className="container-xl">
+            <div className="contact-intro">
+              <FacePhoto photo={PEOPLE.advisorThumbsUp} />
+              <div>
+                <p className="section-kicker">
+                  <T k="cu_expert_kicker">Expert Advice with a Client-First Mindset</T>
+                </p>
+                <h2>
+                  <T k="cu_expert_h2">Your next mortgage conversation starts here.</T>
+                </h2>
+                <p>
+                  <T k="cu_expert_p">
+                    Whether you are buying, renewing, refinancing, using home equity, or exploring a commercial file, our
+                    team can help you understand the options and next steps clearly.
+                  </T>
+                </p>
+                <div className="contact-quick-links" aria-label="Quick contact options">
+                  <a href="tel:19056091818">
+                    <i className="bi bi-telephone-fill" />
+                    <span>905-609-1818</span>
+                  </a>
+                  <a href="mailto:info@royaldencapital.ca">
+                    <i className="bi bi-envelope-fill" />
+                    <span>info@royaldencapital.ca</span>
+                  </a>
+                  <Link href="/apply/">
+                    <i className="bi bi-file-earmark-text-fill" />
+                    <span>
+                      <T k="cu_start_app">Start Application</T>
+                    </span>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -141,7 +151,7 @@ export default function ContactUsPage() {
                   <div className="contact-line">
                     <i className="bi bi-geo-alt-fill" />
                     <a
-                      href="https://www.google.com/maps/place/Unit+1,+2483+Burnhamthorpe+Rd+W,+Oakville,+ON+L6M+4H1/"
+                      href={GOOGLE_PROFILE_HREF}
                       target="_blank"
                       rel="noreferrer"
                     >

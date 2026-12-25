@@ -4,6 +4,8 @@ import { PaymentCalculator } from "@/components/calculators/PaymentCalculator";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { T } from "@/lib/i18n/T";
 import { DEFAULT_OG_IMAGE, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo/site";
+import { TalkBand } from "@/components/ui/TalkBand";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION =
   "Estimate mortgage payments, insurance, loan amount, interest cost, and yearly amortization with Royal Den Capital's mortgage payment calculator.";
@@ -46,6 +48,7 @@ export default function MortgagePaymentCalculatorPage() {
             <PaymentCalculator />
           </div>
         </section>
+        <TalkBand photo={PEOPLE.advisorThumbsUp} />
       </RevealMain>
     </>
   );

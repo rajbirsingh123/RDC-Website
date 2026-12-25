@@ -1,8 +1,8 @@
 # Royal Den Capital
 
-> Royal Den Capital is a licensed Ontario mortgage brokerage (Mortgage Alliance, Lic. No. M25002134 / brokerage Lic. No. 10530) based in Oakville, ON. It compares Canada's top lenders to help home buyers, homeowners renewing or refinancing, and business owners secure mortgages and financing, without the runaround.
+> Royal Den Capital is a licensed Ontario mortgage brokerage (Royal Den Capital Brokerage Lic. No. 13877) based in Oakville, ON. It compares Canada's top lenders to help home buyers, homeowners renewing or refinancing, and business owners secure mortgages and financing, without the runaround.
 
-Core areas: residential mortgages (purchase, renewal, refinance), home equity products (HELOC, equity takeout, debt consolidation), specialty mortgages (reverse mortgage, new-to-Canada, second home, co-equity), construction and renovation financing, and commercial/business lending (commercial mortgages, business loans, equity financing, venture capital, SBA loans).
+Core areas: residential mortgages (purchase, renewal, refinance), home equity products (HELOC, equity takeout, debt consolidation), specialty mortgages (reverse mortgage, new-to-Canada, second home, co-equity), construction and renovation financing, and commercial/business lending (commercial mortgages, business loans, equity financing, venture capital).
 
 ## Company
 
@@ -13,6 +13,7 @@ Core areas: residential mortgages (purchase, renewal, refinance), home equity pr
 ## Mortgage Solutions
 
 - [Full Service Mortgage Solution](https://royaldencapital.ca/full-service-mortgage-solution/): Overview of all mortgage and financing services.
+- [All Services](https://royaldencapital.ca/services/): Residential, commercial, and specialized financing services.
 - [Refinance](https://royaldencapital.ca/mortgages/refinance/): Restructure a mortgage to access equity, consolidate debt, or improve cash flow.
 - [Mortgage Renewal](https://royaldencapital.ca/mortgages/mortgage-renewal/): Compare lenders and rates at renewal instead of auto-renewing.
 - [First Time Home Buyers](https://royaldencapital.ca/mortgages/first-home-buyers/): Guidance and lender strategy for a first home purchase.
@@ -27,6 +28,20 @@ Core areas: residential mortgages (purchase, renewal, refinance), home equity pr
 - [Second Home Financing](https://royaldencapital.ca/mortgages/second-home/): Financing for a cottage, rental, or additional property.
 - [Co-Equity Homeownership](https://royaldencapital.ca/mortgages/co-equity-homeownership-ourboro/): Shared-equity pathway to homeownership.
 - [Commercial Mortgages](https://royaldencapital.ca/mortgages/commercial-mortgages/): Financing for business-use, investment, or income-generating property.
+- [Home Purchases](https://royaldencapital.ca/services/home-purchase-financing/): Purchase financing structured around your budget, timing, and long-term plans.
+- [Mortgage Transfers](https://royaldencapital.ca/services/mortgage-transfers/): Move your mortgage to a new lender at renewal when the terms make sense.
+- [Investment Properties](https://royaldencapital.ca/services/investment-property-financing/): Financing for rental and investment properties, structured for the portfolio.
+- [Self-Employed Financing](https://royaldencapital.ca/services/self-employed-financing/): Mortgages for business owners and professionals with non-traditional income.
+- [Alternative Lending](https://royaldencapital.ca/services/alternative-lending/): Residential options when a file falls outside conventional bank criteria.
+- [Business Acquisitions](https://royaldencapital.ca/services/business-acquisition-financing/): Capital to acquire an operating business, with or without its real estate.
+- [Commercial Refinancing](https://royaldencapital.ca/services/commercial-refinancing/): Restructure commercial debt, release equity, or improve terms at maturity.
+- [Multi-Unit Residential](https://royaldencapital.ca/services/multi-unit-residential-financing/): Financing for multi-unit rental buildings, including insured options.
+- [Income-Producing Properties](https://royaldencapital.ca/services/income-producing-property-financing/): Financing underwritten on the income a property produces.
+- [Private Lending](https://royaldencapital.ca/services/private-lending/): Short-term private mortgages when speed or flexibility matters most.
+- [Alternative Financing](https://royaldencapital.ca/services/alternative-financing/): Non-bank capital for investors and businesses outside conventional criteria.
+- [Complex Transactions](https://royaldencapital.ca/services/complex-transactions/): Multi-party, multi-property, and layered financing handled end to end.
+- [Business Financing](https://royaldencapital.ca/services/business-financing/): Working capital, equipment, and growth financing for operating businesses.
+- [Customized Lending Strategies](https://royaldencapital.ca/services/customized-lending-strategies/): A financing plan built around your long-term objectives, not a single transaction.
 
 ## Quick Answers
 
@@ -49,6 +64,10 @@ Core areas: residential mortgages (purchase, renewal, refinance), home equity pr
 
 - [Mortgage Payment Calculator](https://royaldencapital.ca/mortgage-payment-calculator/): Estimate mortgage payments, insurance, and amortization.
 - [Mortgage Affordability Calculator](https://royaldencapital.ca/mortgage-affordability-calculator/): Estimate maximum affordable home price and monthly costs.
+- [Mortgage Scenario Planner](https://royaldencapital.ca/mortgage-scenario-planner/): Compare three plans side by side. Move a slider and every number updates.
+- [Land Transfer Tax Calculator](https://royaldencapital.ca/land-transfer-tax-calculator/): Estimate the Ontario and Toronto land transfer tax on your purchase, including first-time buyer refunds.
+- [Mortgage Insurance Calculator](https://royaldencapital.ca/mortgage-insurance-calculator/): Estimate your mortgage default insurance premium and the sales tax due at closing.
+- [Closing Costs Calculator](https://royaldencapital.ca/closing-costs-calculator/): Estimate the cash you need on closing day, on top of your down payment.
 - [Mortgage Glossary / Knowledge Hub](https://royaldencapital.ca/mortgage-glossary/): Plain-language answers on the Canadian mortgage process, qualification, stress test, down payments, and more.
 
 ## Knowledge Hub Articles

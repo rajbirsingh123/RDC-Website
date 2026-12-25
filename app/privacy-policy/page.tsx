@@ -4,6 +4,8 @@ import { RevealMain } from "@/components/ui/RevealMain";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { T, THtml } from "@/lib/i18n/T";
 import { DEFAULT_OG_IMAGE, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo/site";
+import { TalkBand } from "@/components/ui/TalkBand";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION = "How Royal Den Capital collects, uses, and protects your personal information when you use this website.";
 
@@ -264,6 +266,7 @@ export default function PrivacyPolicyPage() {
             </div>
           </div>
         </section>
+        <TalkBand photo={PEOPLE.advisorClient} />
       </RevealMain>
     </>
   );

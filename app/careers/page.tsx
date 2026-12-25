@@ -7,6 +7,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { T, THtml } from "@/lib/i18n/T";
 import { DEFAULT_OG_IMAGE, absoluteUrl, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo/site";
 import type { FaqItem } from "@/data/homeFaq";
+import { FacePhoto } from "@/components/ui/FacePhoto";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION =
   "Join Royal Den Capital in Oakville as a commission-based mortgage professional. Apply for mortgage agent and broker opportunities.";
@@ -104,6 +106,7 @@ export default function CareersPage() {
                 </div>
               </div>
               <div className="col-lg-5">
+                <FacePhoto photo={PEOPLE.teamCelebrating} />
                 <div className="career-callout">
                   <h2>
                     <T k="cr_who_h2">Who fits here?</T>
@@ -132,7 +135,7 @@ export default function CareersPage() {
           <div className="container-xl">
             <div className="section-heading text-center">
               <p className="section-kicker">
-                <T k="cr_why_kicker">Why Join RD Capital</T>
+                <T k="cr_why_kicker">Why Join Royal Den Capital</T>
               </p>
               <h2>
                 <T k="cr_why_h2">A brokerage environment built for closers.</T>
@@ -209,7 +212,7 @@ export default function CareersPage() {
                   </figure>
                   <figure className="career-event-support">
                     <img
-                      src="/assets/rdc-growth-event-training.jpeg"
+                      src="/assets/royal-den-event-training.jpeg"
                       alt="Royal Den Capital training event with mortgage professionals attending a presentation"
                     />
                     <figcaption>
@@ -237,7 +240,7 @@ export default function CareersPage() {
                 </h2>
                 <p className="career-growth-lead">
                   <T k="cr_growth_lead">
-                    RD Capital is built for people who want more than a desk and a licence. Our environment brings agents
+                    Royal Den Capital is built for people who want more than a desk and a licence. Our environment brings agents
                     into professional rooms, real conversations, lender education, market insight, and sales
                     momentum.
                   </T>
@@ -285,7 +288,7 @@ export default function CareersPage() {
                   </h2>
                   <p>
                     <T k="cr_how_p">
-                      RD Capital is built for mortgage professionals who want structure without losing the independence that
+                      Royal Den Capital is built for mortgage professionals who want structure without losing the independence that
                       makes commission-based work rewarding.
                     </T>
                   </p>
@@ -441,7 +444,7 @@ export default function CareersPage() {
           <div className="container-xl">
             <div className="section-heading text-center">
               <p className="section-kicker">
-                <T k="cr_std_kicker">The RD Capital Standard</T>
+                <T k="cr_std_kicker">The Royal Den Capital Standard</T>
               </p>
               <h2>
                 <T k="cr_std_h2">Independent work, professional expectations.</T>

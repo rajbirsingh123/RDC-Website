@@ -241,40 +241,13 @@ function buildDots(group: SVGElement, dotSpecs: Array<[number, number, number]>)
   });
 }
 
-const LOGO_PIECES = [
-  { key: "shield", file: "shield.png", left: 8.4, top: 8.3, width: 84.1, height: 85.5, origin: "50% 50%" },
-  { key: "leftTree", file: "left-tree.png", left: 14, top: 12, width: 36, height: 37, origin: "50% 100%" },
-  { key: "rightTree", file: "right-tree.png", left: 50, top: 12, width: 36, height: 37, origin: "50% 100%" },
-  { key: "house", file: "house.png", left: 42, top: 25, width: 17, height: 13, origin: "50% 50%" },
-  { key: "bars", file: "bar-chart.png", left: 51, top: 45, width: 17, height: 11, origin: "50% 100%" },
-  { key: "arrow", file: "growth-arrow.png", left: 22, top: 44, width: 46, height: 14, origin: "0% 100%" },
-  { key: "person", file: "human-figure.png", left: 68, top: 38, width: 10, height: 18, origin: "50% 100%" },
-];
-
 function renderLogoStory(container: HTMLElement) {
   const src = container.getAttribute("data-logo-src");
   if (!src) return null;
 
-  const basePath = src.slice(0, src.lastIndexOf("/") + 1) + "logo-elements/";
-
   const glow = document.createElement("div");
   glow.className = "hero-logo-glow";
   container.appendChild(glow);
-
-  const pieces: Record<string, HTMLImageElement> = {};
-  LOGO_PIECES.forEach((spec) => {
-    const pieceImg = document.createElement("img");
-    pieceImg.className = `hero-logo-piece hero-logo-piece--${spec.key}`;
-    pieceImg.src = basePath + spec.file;
-    pieceImg.alt = "";
-    pieceImg.style.left = `${spec.left}%`;
-    pieceImg.style.top = `${spec.top}%`;
-    pieceImg.style.width = `${spec.width}%`;
-    pieceImg.style.height = `${spec.height}%`;
-    pieceImg.style.transformOrigin = spec.origin;
-    container.appendChild(pieceImg);
-    pieces[spec.key] = pieceImg;
-  });
 
   const img = document.createElement("img");
   img.className = "hero-logo-mark";
@@ -282,18 +255,7 @@ function renderLogoStory(container: HTMLElement) {
   img.alt = "";
   container.appendChild(img);
 
-  return {
-    glow,
-    img,
-    shield: pieces.shield,
-    leftTree: pieces.leftTree,
-    rightTree: pieces.rightTree,
-    house: pieces.house,
-    bars: pieces.bars,
-    arrow: pieces.arrow,
-    person: pieces.person,
-    sketchGroup: [pieces.shield, pieces.leftTree, pieces.rightTree, pieces.house, pieces.bars, pieces.arrow, pieces.person],
-  };
+  return { glow, img };
 }
 
 function animateLogoStatic(logo: NonNullable<ReturnType<typeof renderLogoStory>>) {
@@ -301,64 +263,20 @@ function animateLogoStatic(logo: NonNullable<ReturnType<typeof renderLogoStory>>
   logo.img.style.opacity = "1";
   logo.img.style.transform = "none";
   logo.glow.style.opacity = "0.45";
-  logo.sketchGroup.forEach((node) => {
-    node.style.opacity = "0";
-  });
 }
 
+/** Reveals the finished crest from the bottom up, then leaves a slow glow behind it. */
 function animateLogoWithGsap(logo: NonNullable<ReturnType<typeof renderLogoStory>>) {
   const gsap = gsapRef;
 
-  gsap.set(logo.sketchGroup, { opacity: 0 });
-  gsap.set(logo.shield, { opacity: 0, scale: 0.88, transformOrigin: "50% 50%" });
-  gsap.set([logo.leftTree, logo.rightTree], { opacity: 0, scale: 0.4, y: 10 });
-  gsap.set(logo.house, { opacity: 0, scale: 0.5, y: -6 });
-  gsap.set(logo.bars, { opacity: 0, scaleY: 0 });
-  gsap.set(logo.arrow, { opacity: 0, scaleX: 0 });
-  gsap.set(logo.person, { opacity: 0, scale: 0.6, y: 8 });
   gsap.set(logo.img, { clipPath: "inset(100% 0% 0% 0%)", opacity: 0, scale: 0.94, transformOrigin: "50% 100%" });
   gsap.set(logo.glow, { opacity: 0, scale: 1, transformOrigin: "50% 50%" });
 
-  gsap.to(logo.glow, { scale: 1.1, duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
-
-  const tl = gsap.timeline({ delay: 0.6 });
-
-  tl.to(logo.glow, { opacity: 1, duration: 0.7, ease: "sine.out" }, 0).to(
-    logo.shield,
-    { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" },
-    0.1
-  );
-
-  const treesStart = 0.75;
-  tl.to(
-    [logo.leftTree, logo.rightTree],
-    { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.6)", stagger: 0.12 },
-    treesStart
-  );
-
-  const houseStart = treesStart + 0.65;
-  tl.to(logo.house, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power2.out" }, houseStart);
-
-  const barsStart = houseStart + 0.45;
-  tl.to(logo.bars, { opacity: 1, scaleY: 1, duration: 0.45, ease: "power2.out" }, barsStart);
-
-  const arrowStart = barsStart + 0.35;
-  tl.to(logo.arrow, { opacity: 1, scaleX: 1, duration: 0.55, ease: "power2.out" }, arrowStart);
-
-  const personStart = arrowStart + 0.4;
-  tl.to(logo.person, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, personStart);
-
-  const holdStart = personStart + 0.9;
-  const crossfadeStart = holdStart + 1.1;
-
-  tl.to(
-    [logo.person, logo.arrow, logo.bars, logo.house, logo.leftTree, logo.rightTree],
-    { opacity: 0, y: "-=4", scale: "*=0.97", duration: 0.55, ease: "sine.in", stagger: 0.045 },
-    crossfadeStart
-  )
-    .to(logo.img, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1, duration: 1.15, ease: "power2.out" }, crossfadeStart + 0.08)
-    .to(logo.glow, { opacity: 1, scale: 1.22, duration: 0.4, ease: "sine.out" }, crossfadeStart + 0.5)
-    .to(logo.glow, { scale: 1.1, duration: 0.6, ease: "sine.inOut" }, crossfadeStart + 0.9);
+  gsap
+    .timeline({ delay: 0.6 })
+    .to(logo.glow, { opacity: 1, duration: 0.7, ease: "sine.out" }, 0)
+    .to(logo.img, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1, duration: 1.15, ease: "power2.out" }, 0.1)
+    .to(logo.glow, { scale: 1.1, duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: -1 }, 0.7);
 }
 
 function renderScene(container: HTMLElement) {

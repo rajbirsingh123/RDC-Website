@@ -18,7 +18,7 @@ export function HomeHero() {
     <section className="hero-section hero-section--video" ref={heroRef}>
       <video
         className="hero-bg-video"
-        poster="/assets/hero-toronto-skyline-poster.jpg"
+        poster="/assets/hero-toronto-skyline-wide-poster.jpg"
         autoPlay
         muted
         loop
@@ -27,6 +27,8 @@ export function HomeHero() {
         aria-hidden="true"
         ref={videoRef}
       >
+        {/* Wide, zoomed-out cut on tablets and up; phones get the lighter 720p file. */}
+        <source src="/assets/hero-toronto-skyline-wide.mp4" type="video/mp4" media="(min-width: 768px)" />
         <source src="/assets/hero-toronto-skyline.mp4" type="video/mp4" />
       </video>
       <div className="hero-video-overlay" aria-hidden="true" />
@@ -46,7 +48,7 @@ export function HomeHero() {
           <div className="col-lg-5">
             <div className="hero-side">
               <h2 className="hero-side-heading">
-                <T k="home_hero_why_rdc">Why RD Capital?</T>
+                <T k="home_hero_why_rdc">Why Royal Den Capital?</T>
               </h2>
               <div className="hero-points" aria-label="Royal Den Capital benefits">
                 <span>
@@ -72,9 +74,11 @@ export function HomeHero() {
               </div>
             </div>
           </div>
+          <div className="hero-logo-col">
+            <HeroLogoStory logoSrc="/assets/rdc-logo.png" />
+          </div>
         </div>
       </div>
-      <HeroLogoStory logoSrc="/assets/rdc-logo.png" />
       <div className="hero-wave" aria-hidden="true">
         <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
           <path d="M0,32 C240,80 480,0 720,24 C960,48 1200,88 1440,40 L1440,80 L0,80 Z" fill="#f4f7fb" />

@@ -4,6 +4,8 @@ import { RevealMain } from "@/components/ui/RevealMain";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { T, THtml } from "@/lib/i18n/T";
 import { DEFAULT_OG_IMAGE, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo/site";
+import { TalkBand } from "@/components/ui/TalkBand";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION = "The rules and disclosures that govern your use of the Royal Den Capital website.";
 
@@ -125,8 +127,8 @@ export default function TermsAndConditionsPage() {
               <p>
                 <T k="tc_s6_p">
                   As a licensed mortgage brokerage, Royal Den Capital may receive compensation (finder&apos;s fees or
-                  commissions) from lenders for mortgages we place. This does not add to your rate or cost and does
-                  not affect the impartiality of the advice you receive.
+                  commissions) from lenders for mortgages we place. Where a brokerage or lender fee applies to you, it
+                  is disclosed in writing, together with any conflict of interest, before you are committed.
                 </T>
               </p>
 
@@ -226,6 +228,7 @@ export default function TermsAndConditionsPage() {
             </div>
           </div>
         </section>
+        <TalkBand photo={PEOPLE.advisorSmiling} />
       </RevealMain>
     </>
   );

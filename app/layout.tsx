@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { BootstrapClient } from "@/components/layout/BootstrapClient";
 import { CookieConsentBanner } from "@/components/cookie/CookieConsentBanner";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { LiveChatWidget } from "@/components/chat/LiveChatWidget";
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo/site";
@@ -29,7 +30,7 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `Best Mortgage Broker in Ontario | ${SITE_NAME}`,
+  title: `Mortgage Brokerage in Ontario | ${SITE_NAME}`,
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <CookieConsentBanner />
           <BackToTop />
+          <WhatsAppButton />
           <LiveChatWidget />
         </LanguageProvider>
       </body>

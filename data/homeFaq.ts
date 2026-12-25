@@ -53,7 +53,7 @@ export const HOME_FAQ: FaqItem[] = [
     question: "What's the difference between a mortgage broker and a bank?",
     answerKey: "home_faq6_a",
     answer:
-      "A bank can only offer you its own mortgage products. As a licensed mortgage broker, Royal Den Capital compares rates and terms across major banks, credit unions, alternative, and private lenders on your behalf, at no direct cost to you in most cases, since we're paid by the lender.",
+      "A bank can only offer you its own mortgage products. As a licensed mortgage brokerage, Royal Den Capital compares rates and terms across major banks, credit unions, alternative, and private lenders on your behalf, at no direct cost to you in most cases, since we're paid by the lender.",
   },
   {
     id: "hf7",
@@ -61,7 +61,7 @@ export const HOME_FAQ: FaqItem[] = [
     question: "Can self-employed applicants or newcomers to Canada qualify?",
     answerKey: "home_faq7_a",
     answer:
-      "Yes. Self-employed borrowers can qualify using two years of tax returns and business financials, or through stated-income programs with alternative lenders. Newcomers with limited Canadian credit history can qualify through dedicated newcomer mortgage programs, often with as little as 5-10% down.",
+      "Often, yes. Self-employed borrowers may qualify using two years of tax returns and business financials, or through stated-income programs with alternative lenders. Newcomers with limited Canadian credit history may qualify through dedicated newcomer mortgage programs, often with as little as 5-10% down.",
   },
   {
     id: "hf8",

@@ -5,6 +5,9 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { T } from "@/lib/i18n/T";
 import { DEFAULT_OG_IMAGE, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo/site";
+import { TalkBand } from "@/components/ui/TalkBand";
+import { ContentVideo } from "@/components/ui/ContentVideo";
+import { PEOPLE } from "@/data/people";
 
 const DESCRIPTION =
   "Full service mortgage solutions from Royal Den Capital: purchases, refinancing, renewals, HELOCs, renovation financing, newcomer programs, and business financing.";
@@ -71,7 +74,8 @@ export default function FullServiceMortgageSolutionPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Mortgage Solution", path: "/full-service-mortgage-solution/" }])} />
       <RevealMain className="mortgage-info-page">
         <section className="mortgage-info-hero">
-          <div className="container-xl">
+          <div className="container-xl text-with-media">
+            <div>
             <p className="section-kicker">
               <T k="fsms_hero_kicker">Mortgage Information</T>
             </p>
@@ -92,6 +96,8 @@ export default function FullServiceMortgageSolutionPage() {
                 <T k="fsms_mortgage_calc">Mortgage Calculator</T>
               </Link>
             </div>
+            </div>
+            <ContentVideo name="document-review" />
           </div>
         </section>
 
@@ -291,6 +297,7 @@ export default function FullServiceMortgageSolutionPage() {
             </div>
           </div>
         </section>
+        <TalkBand photo={PEOPLE.advisorSmiling} />
       </RevealMain>
 
       <section className="newsletter-band">

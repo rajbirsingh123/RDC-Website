@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { ChangeEvent } from "react";
+import { RangeSlider } from "@/components/ui/RangeSlider";
 import { T, useT } from "@/lib/i18n/T";
 import { computeAffordability, formatMoney, formatPercentValue } from "@/lib/mortgageMath";
 
@@ -12,8 +12,6 @@ const AMORTIZATION_OPTIONS: Array<{ value: number; key: string; fallback: string
   { value: 30, key: "ac_30yr", fallback: "30 Years" },
 ];
 
-const toNumber = (value: string) => Number(value) || 0;
-
 /**
  * Ported from the legacy site's affordability calculator (script.js
  * `updateAffordabilityCalculator`). Same inputs/outputs/defaults; the GDS/TDS
@@ -23,6 +21,10 @@ const toNumber = (value: string) => Number(value) || 0;
  */
 export function AffordabilityCalculator() {
   const t = useT();
+  const yearsLabel = (options: Array<{ value: number; key: string; fallback: string }>, years: number) => {
+    const option = options.find((item) => item.value === years);
+    return option ? t(option.key, option.fallback) : String(years);
+  };
 
   const [applicantIncome, setApplicantIncome] = useState(120000);
   const [coApplicantIncome, setCoApplicantIncome] = useState(60000);
@@ -33,9 +35,6 @@ export function AffordabilityCalculator() {
   const [annualPropertyTax, setAnnualPropertyTax] = useState(4800);
   const [condoFees, setCondoFees] = useState(0);
   const [downPayment, setDownPayment] = useState(80000);
-
-  const handleNumberChange = (setter: (value: number) => void) => (event: ChangeEvent<HTMLInputElement>) =>
-    setter(toNumber(event.target.value));
 
   const result = computeAffordability({
     applicantIncome,
@@ -69,153 +68,115 @@ export function AffordabilityCalculator() {
           </h3>
         </div>
         <div className="calc-field-grid">
-          <div>
-            <label className="form-label" htmlFor="affordApplicantIncome">
-              <T k="ac_applicant">Applicant*</T>
-            </label>
-            <input
-              id="affordApplicantIncome"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              step={1000}
-              value={applicantIncome}
-              onChange={handleNumberChange(setApplicantIncome)}
-            />
-          </div>
-          <div>
-            <label className="form-label" htmlFor="affordCoApplicantIncome">
-              <T k="ac_coapplicant">Co-Applicant</T>
-            </label>
-            <input
-              id="affordCoApplicantIncome"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              step={1000}
-              value={coApplicantIncome}
-              onChange={handleNumberChange(setCoApplicantIncome)}
-            />
-          </div>
+          <RangeSlider
+            id="affordApplicantIncome"
+            label={t("ac_applicant", "Applicant*")}
+            value={applicantIncome}
+            display={formatMoney(applicantIncome)}
+            min={0}
+            max={500000}
+            step={1000}
+            onChange={setApplicantIncome}
+          />
+          <RangeSlider
+            id="affordCoApplicantIncome"
+            label={t("ac_coapplicant", "Co-Applicant")}
+            value={coApplicantIncome}
+            display={formatMoney(coApplicantIncome)}
+            min={0}
+            max={500000}
+            step={1000}
+            onChange={setCoApplicantIncome}
+          />
         </div>
 
         <h3 className="calc-subhead">
           <T k="ac_expenses_h3">Monthly Expenses</T>
         </h3>
         <div className="calc-field-grid">
-          <div>
-            <label className="form-label" htmlFor="affordMonthlyDebt">
-              <T k="ac_monthly_debt">Monthly Debt Payments</T>
-            </label>
-            <input
-              id="affordMonthlyDebt"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              step={25}
-              value={monthlyDebt}
-              onChange={handleNumberChange(setMonthlyDebt)}
-            />
-          </div>
-          <div>
-            <label className="form-label" htmlFor="affordHeating">
-              <T k="ac_heating">Monthly Heating Cost</T>
-            </label>
-            <input
-              id="affordHeating"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              step={10}
-              value={heating}
-              onChange={handleNumberChange(setHeating)}
-            />
-          </div>
+          <RangeSlider
+            id="affordMonthlyDebt"
+            label={t("ac_monthly_debt", "Monthly Debt Payments")}
+            value={monthlyDebt}
+            display={formatMoney(monthlyDebt)}
+            min={0}
+            max={5000}
+            step={25}
+            onChange={setMonthlyDebt}
+          />
+          <RangeSlider
+            id="affordHeating"
+            label={t("ac_heating", "Monthly Heating Cost")}
+            value={heating}
+            display={formatMoney(heating)}
+            min={0}
+            max={1000}
+            step={10}
+            onChange={setHeating}
+          />
         </div>
 
         <h3 className="calc-subhead">
           <T k="ac_mortgage_info_h3">Mortgage Info</T>
         </h3>
         <div className="calc-field-grid">
-          <div>
-            <label className="form-label" htmlFor="affordAmortization">
-              <T k="ac_amortization">Amortization</T>
-            </label>
-            <select
-              id="affordAmortization"
-              className="form-select form-select-lg"
-              value={amortizationYears}
-              onChange={(event) => setAmortizationYears(toNumber(event.target.value))}
-            >
-              {AMORTIZATION_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {t(option.key, option.fallback)}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="form-label" htmlFor="affordInterestRate">
-              <T k="ac_interest_rate">Interest Rate*</T>
-            </label>
-            <input
-              id="affordInterestRate"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              step={0.01}
-              value={interestRate}
-              onChange={handleNumberChange(setInterestRate)}
-            />
-          </div>
+          <RangeSlider
+            id="affordAmortization"
+            label={t("ac_amortization", "Amortization")}
+            value={amortizationYears}
+            display={yearsLabel(AMORTIZATION_OPTIONS, amortizationYears)}
+            min={15}
+            max={30}
+            step={5}
+            onChange={setAmortizationYears}
+          />
+          <RangeSlider
+            id="affordInterestRate"
+            label={t("ac_interest_rate", "Interest Rate*")}
+            value={interestRate}
+            display={`${interestRate.toFixed(2)}%`}
+            min={1}
+            max={12}
+            step={0.05}
+            onChange={setInterestRate}
+          />
         </div>
 
         <h3 className="calc-subhead">
           <T k="ac_addl_h3">Additional Housing Costs</T>
         </h3>
         <div className="calc-field-grid">
-          <div>
-            <label className="form-label" htmlFor="affordPropertyTax">
-              <T k="ac_property_tax">Annual Property Tax</T>
-            </label>
-            <input
-              id="affordPropertyTax"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              step={100}
-              value={annualPropertyTax}
-              onChange={handleNumberChange(setAnnualPropertyTax)}
-            />
-          </div>
-          <div>
-            <label className="form-label" htmlFor="affordCondoFees">
-              <T k="ac_condo_fees">Monthly Condo Fees</T>
-            </label>
-            <input
-              id="affordCondoFees"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              step={25}
-              value={condoFees}
-              onChange={handleNumberChange(setCondoFees)}
-            />
-          </div>
-          <div className="field-full">
-            <label className="form-label" htmlFor="affordDownPayment">
-              <T k="ac_avail_down">Available Down Payment</T>
-            </label>
-            <input
-              id="affordDownPayment"
-              className="form-control form-control-lg"
-              type="number"
-              min={0}
-              step={1000}
-              value={downPayment}
-              onChange={handleNumberChange(setDownPayment)}
-            />
-          </div>
+          <RangeSlider
+            id="affordPropertyTax"
+            label={t("ac_property_tax", "Annual Property Tax")}
+            value={annualPropertyTax}
+            display={formatMoney(annualPropertyTax)}
+            min={0}
+            max={30000}
+            step={100}
+            onChange={setAnnualPropertyTax}
+          />
+          <RangeSlider
+            id="affordCondoFees"
+            label={t("ac_condo_fees", "Monthly Condo Fees")}
+            value={condoFees}
+            display={formatMoney(condoFees)}
+            min={0}
+            max={3000}
+            step={25}
+            onChange={setCondoFees}
+          />
+          <RangeSlider
+            id="affordDownPayment"
+            label={t("ac_avail_down", "Available Down Payment")}
+            value={downPayment}
+            display={formatMoney(downPayment)}
+            min={0}
+            max={1500000}
+            step={5000}
+            className="field-full"
+            onChange={setDownPayment}
+          />
         </div>
       </form>
 

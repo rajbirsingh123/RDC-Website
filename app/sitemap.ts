@@ -1,14 +1,20 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo/site";
 import { MORTGAGES } from "@/data/mortgages";
+import { SERVICES, serviceHref } from "@/data/services";
 import { CITIES } from "@/data/cities";
 import { KNOWLEDGE_HUB_ARTICLES } from "@/data/knowledgeHubArticles";
 
 const STATIC_ROUTES: Array<{ path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }> = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/full-service-mortgage-solution/", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/services/", changeFrequency: "weekly", priority: 0.9 },
   { path: "/mortgage-payment-calculator/", changeFrequency: "monthly", priority: 0.8 },
   { path: "/mortgage-affordability-calculator/", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/mortgage-scenario-planner/", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/land-transfer-tax-calculator/", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/mortgage-insurance-calculator/", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/closing-costs-calculator/", changeFrequency: "monthly", priority: 0.8 },
   { path: "/mortgage-glossary/", changeFrequency: "monthly", priority: 0.7 },
   { path: "/knowledge-hub/", changeFrequency: "weekly", priority: 0.7 },
   { path: "/about-us/", changeFrequency: "monthly", priority: 0.6 },
@@ -24,7 +30,7 @@ const STATIC_ROUTES: Array<{ path: string; changeFrequency: MetadataRoute.Sitema
 /** Bump this when static page content actually changes. Using a fixed date instead of
  *  `new Date()` keeps <lastmod> accurate across rebuilds that don't change content — search
  *  engines start ignoring lastmod entirely if it claims "changed today" on every crawl. */
-const LAST_CONTENT_UPDATE = new Date("2026-09-29");
+const LAST_CONTENT_UPDATE = new Date("2026-12-24");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = LAST_CONTENT_UPDATE;
@@ -38,6 +44,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const mortgageEntries: MetadataRoute.Sitemap = MORTGAGES.map((mortgage) => ({
     url: `${SITE_URL}/mortgages/${mortgage.slug}/`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  const serviceEntries: MetadataRoute.Sitemap = SERVICES.map((service) => ({
+    url: `${SITE_URL}${serviceHref(service.slug)}`,
     lastModified,
     changeFrequency: "monthly",
     priority: 0.7,
@@ -57,5 +70,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.65,
   }));
 
-  return [...staticEntries, ...mortgageEntries, ...cityEntries, ...knowledgeHubEntries];
+  return [...staticEntries, ...mortgageEntries, ...serviceEntries, ...cityEntries, ...knowledgeHubEntries];
 }

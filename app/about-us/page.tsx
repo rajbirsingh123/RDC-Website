@@ -7,6 +7,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { T } from "@/lib/i18n/T";
 import { DEFAULT_OG_IMAGE, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo/site";
 import { AboutContactForm } from "./AboutContactForm";
+import { FacePhoto } from "@/components/ui/FacePhoto";
+import { PEOPLE } from "@/data/people";
 
 const FoundingStoryAnimation = dynamic(
   () => import("@/components/about/FoundingStoryAnimation").then((mod) => mod.FoundingStoryAnimation),
@@ -35,24 +37,16 @@ export default function AboutUsPage() {
       <FoundingStoryAnimation />
       <FoundingStoryVideo />
       <RevealMain id="about-us">
-        <section className="page-hero">
-          <div className="container-xl text-center">
-            <h1>
-              <T k="au_h1">About Us</T>
-            </h1>
-            <nav aria-label="breadcrumb">
-              <ol className="breadcrumb justify-content-center">
-                <li className="breadcrumb-item">
-                  <Link href="/">
-                    <T k="au_bc_home">Home</T>
-                  </Link>
-                </li>
-                <li className="breadcrumb-item active" aria-current="page">
-                  <T k="au_bc_about">About Us</T>
-                </li>
-              </ol>
-            </nav>
-          </div>
+        <section className="page-hero about-hero">
+          <img
+            src="/assets/royal-den-gate-sign.webp"
+            alt="Wooden entrance gate with the Royal Den Capital logo and illuminated sign"
+            width={1448}
+            height={814}
+          />
+          <h1>
+            <T k="au_h1">About Us</T>
+          </h1>
         </section>
 
         <section className="about-section">
@@ -68,7 +62,7 @@ export default function AboutUsPage() {
                 <p className="lead">
                   <T k="au_goal_lead">
                     Our Goal: We guide you through every step, explain every option, and negotiate on your behalf so
-                    you receive the most competitive rates and terms available.
+                    you can choose the rate and terms that suit you.
                   </T>
                 </p>
                 <p>
@@ -98,7 +92,7 @@ export default function AboutUsPage() {
               </div>
               <div className="col-lg-6">
                 <div className="image-stat">
-                  <img src="/assets/about-office.jpg" alt="Royal Den Capital advisors reviewing a client's financing options" />
+                  <FacePhoto photo={PEOPLE.teamMeeting} />
                   <div className="stat-float">
                     <strong>25+</strong>
                     <span>
@@ -132,7 +126,7 @@ export default function AboutUsPage() {
                   height={1080}
                   aria-label="The story behind the Royal Den Capital crest"
                 >
-                  <source src="/assets/royal-den-crest-story.mp4" type="video/mp4" />
+                  <source src="/assets/royal-den-capital-crest-story.mp4" type="video/mp4" />
                 </video>
               </div>
             </div>
@@ -453,6 +447,7 @@ export default function AboutUsPage() {
                 </div>
               </div>
               <div className="col-lg-5">
+                <FacePhoto photo={PEOPLE.advisorClient} />
                 <aside className="contact-card">
                   <p className="section-kicker">
                     <T k="au_card_kicker">Royal Den Capital - a corporate service</T>

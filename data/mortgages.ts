@@ -34,7 +34,7 @@ export interface I18nText {
   fallback: string;
 }
 
-/** One "Royal Den Approach" card (span index 01/02/03 + heading + body). */
+/** One "Royal Den Capital Approach" card (span index 01/02/03 + heading + body). */
 export interface MortgageApproachCard {
   heading: I18nText;
   body: I18nText;

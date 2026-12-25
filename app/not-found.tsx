@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TalkBand } from "@/components/ui/TalkBand";
+import { PEOPLE } from "@/data/people";
 
 export const metadata: Metadata = {
   title: "Page Not Found | Royal Den Capital",
@@ -19,6 +21,7 @@ export default function NotFound() {
           </Link>
         </div>
       </div>
+      <TalkBand photo={PEOPLE.advisorSmiling} />
     </main>
   );
 }

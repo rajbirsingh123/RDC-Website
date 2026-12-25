@@ -3,7 +3,11 @@ import { HeroBlueprintScene } from "@/components/mortgages/HeroBlueprintScene";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { RevealMain } from "@/components/ui/RevealMain";
 import { T } from "@/lib/i18n/T";
-import { MORTGAGE_NAV_ITEMS, mortgageHref, type MortgagePageData } from "@/data/mortgages";
+import { MORTGAGES, MORTGAGE_NAV_ITEMS, mortgageHref, type MortgagePageData } from "@/data/mortgages";
+import { ContentVideo } from "@/components/ui/ContentVideo";
+import { contentVideoAt } from "@/data/contentVideos";
+import { FacePhoto } from "@/components/ui/FacePhoto";
+import { personPhotoAt } from "@/data/people";
 
 /** Shared structure for every /mortgages/<slug>/ detail page, rendered from one MortgagePageData entry. */
 export function MortgagePageTemplate({ data }: { data: MortgagePageData }) {
@@ -105,10 +109,10 @@ export function MortgagePageTemplate({ data }: { data: MortgagePageData }) {
 
       <section className="mortgage-detail-content">
         <div className="container-xl">
-          <div className="row g-5 align-items-start">
-            <div className="col-lg-5">
+          <div className="text-with-media">
+            <div>
               <p className="section-kicker">
-                <T k="mp_kicker_approach">Royal Den Approach</T>
+                <T k="mp_kicker_approach">Royal Den Capital Approach</T>
               </p>
               <h2>
                 <T k={data.approach.title.key}>{data.approach.title.fallback}</T>
@@ -117,7 +121,8 @@ export function MortgagePageTemplate({ data }: { data: MortgagePageData }) {
                 <T k={data.approach.desc.key}>{data.approach.desc.fallback}</T>
               </p>
             </div>
-            <div className="col-lg-7">
+            <ContentVideo name={contentVideoAt(MORTGAGES.findIndex((item) => item.slug === data.slug))} />
+          </div>
               <div className="mortgage-detail-grid">
                 {data.approach.cards.map((card, index) => (
                   <article className="mortgage-detail-card" key={card.heading.key}>
@@ -131,14 +136,13 @@ export function MortgagePageTemplate({ data }: { data: MortgagePageData }) {
                   </article>
                 ))}
               </div>
-            </div>
-          </div>
         </div>
       </section>
 
       <section className="mortgage-detail-cta">
         <div className="container-xl">
-          <div className="detail-cta-panel">
+          <div className="detail-cta-panel detail-cta-photo">
+            <FacePhoto photo={personPhotoAt(MORTGAGES.findIndex((item) => item.slug === data.slug))} />
             <div>
               <p className="section-kicker">
                 <T k="mp_next_step">Next Step</T>

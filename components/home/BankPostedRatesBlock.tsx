@@ -42,7 +42,7 @@ export function BankPostedRatesBlock() {
     <div className="bank-posted-rates">
       <div className="bank-posted-rates-layout">
         <div className="bank-posted-rates-content">
-          <p className="section-kicker">Live Market Data</p>
+          <p className="section-kicker section-kicker-lg">Live Market Data</p>
           <h3>Bank of Canada posted mortgage rates</h3>
           <p>
             Posted mortgage-rate references from Canada&apos;s major chartered banks, published by the Bank of Canada.
@@ -105,7 +105,7 @@ export function BankPostedRatesBlock() {
           <div
             className="rate-savings-card bpr-savings-card is-visible"
             role="img"
-            aria-label={`Example RD Capital lender comparison: an illustrative negotiated rate of ${exampleNegotiatedRate.toFixed(
+            aria-label={`Example only, not a rate offer: an illustrative rate of ${exampleNegotiatedRate.toFixed(
               2
             )}% versus the live ${featuredLabel} Bank of Canada reference rate of ${featuredRate.toFixed(2)}%. Estimated savings are about $${Math.round(
               estimatedMonthlySavings
@@ -114,10 +114,10 @@ export function BankPostedRatesBlock() {
             <div className="rsc-top">
               <div className="rsc-lender">
                 <img src="/assets/rdc-logo.png" alt="" aria-hidden="true" />
-                <span>RD Capital&apos;s Lenders</span>
+                <span>Example Only</span>
               </div>
               <div className="rsc-save-bubble">
-                <span className="rsc-save-label">Est. Save</span>
+                <span className="rsc-save-label">Difference</span>
                 <strong className="rsc-save-amount">
                   $<CountUp to={Math.round(estimatedMonthlySavings)} as="span" />
                   /mo
@@ -168,12 +168,13 @@ export function BankPostedRatesBlock() {
               <div className="rsc-formula-chip rsc-formula-chip--result">
                 <i className="bi bi-piggy-bank-fill" />
                 <span>~${Math.round(estimatedTermSavings / 1000)}K</span>
-                <small>Saved</small>
+                <small>Difference</small>
               </div>
             </div>
             <p className="rsc-caption">
-              Uses live Bank of Canada data as of {formatAsOfDate(asOfDate)} and an example RD Capital negotiated discount.
-              Actual rates and savings depend on your file.
+              Uses live Bank of Canada data as of {formatAsOfDate(asOfDate)} and an assumed discount of {exampleDiscount.toFixed(2)}%, with a
+              25-year amortization. This is not a rate offered by Royal Den Capital or any lender. Your rate, APR, and costs depend on your file and lender
+              approval.
             </p>
           </div>
         </div>

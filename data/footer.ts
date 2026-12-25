@@ -1,34 +1,26 @@
-export interface FooterLink {
-  href: string;
-  labelKey: string;
-  fallbackLabel: string;
+import { ABOUT_LINKS, INSIGHTS_LINKS, RATES_TOOLS_LINKS, type NavLink } from "@/data/nav";
+import { SERVICES_MENU } from "@/data/servicesMenu";
+
+export interface FooterColumn {
+  headingKey: string;
+  heading: string;
+  links: NavLink[];
 }
 
-/** Full services list — used on the "full" footer variant. */
-export const FOOTER_SERVICES_FULL: FooterLink[] = [
-  { href: "/full-service-mortgage-solution/", labelKey: "common_nav_mortgage_services", fallbackLabel: "Mortgage Services" },
-  { href: "/full-service-mortgage-solution/", labelKey: "footer_business_loans", fallbackLabel: "Business Loans" },
-  { href: "/full-service-mortgage-solution/", labelKey: "footer_equity_financing", fallbackLabel: "Equity Financing" },
-  { href: "/full-service-mortgage-solution/", labelKey: "home_service_home_mortgage", fallbackLabel: "Home Mortgage" },
-  { href: "/full-service-mortgage-solution/", labelKey: "home_service_refinancing_equity", fallbackLabel: "Refinancing & Equity" },
-  { href: "/full-service-mortgage-solution/", labelKey: "home_service_preapproval", fallbackLabel: "Mortgage Pre-Approval" },
-  { href: "/full-service-mortgage-solution/", labelKey: "common_mortgage_debt_consolidation", fallbackLabel: "Debt Consolidation" },
-  { href: "/mortgages/home-equity-line-credit/", labelKey: "home_service_line_of_credit", fallbackLabel: "Line of Credit" },
-];
+/** Google business profile with reviews and directions. Every address on the site links here. */
+export const GOOGLE_PROFILE_HREF = "https://share.google/jJzih4IxlBG8I22Vy";
 
-/** Short services list — used on the "short" footer variant (careers, events, all mortgage subpages). */
-export const FOOTER_SERVICES_SHORT: FooterLink[] = [
-  { href: "/mortgages/refinance/", labelKey: "common_mortgage_refinance", fallbackLabel: "Refinance" },
-  { href: "/mortgages/renovation-finance/", labelKey: "footer_renovation_finance", fallbackLabel: "Renovation Finance" },
-  { href: "/mortgages/first-home-buyers/", labelKey: "footer_first_home_buyers", fallbackLabel: "First Home Buyers" },
-  { href: "/mortgages/commercial-mortgages/", labelKey: "footer_commercial_mortgages", fallbackLabel: "Commercial Mortgages" },
-];
-
-export const FOOTER_LINKS: FooterLink[] = [
-  { href: "/", labelKey: "common_nav_home", fallbackLabel: "Home" },
-  { href: "/events/", labelKey: "", fallbackLabel: "Events" },
-  { href: "/full-service-mortgage-solution/", labelKey: "common_nav_mortgages", fallbackLabel: "Mortgage Solution" },
-  { href: "/mortgage-glossary/", labelKey: "common_mortgage_glossary", fallbackLabel: "Mortgage Glossary" },
-  { href: "/about-us/", labelKey: "common_nav_about_us", fallbackLabel: "About Us" },
-  { href: "/contact-us/", labelKey: "common_nav_contact_us", fallbackLabel: "Contact Us" },
+export const FOOTER_COLUMNS: FooterColumn[] = [
+  {
+    headingKey: "common_footer_services_heading",
+    heading: "Services",
+    links: [
+      ...SERVICES_MENU.map((group) => ({ href: group.href, labelKey: group.headingKey, fallbackLabel: group.heading })),
+      { href: "/full-service-mortgage-solution/", labelKey: "common_nav_mortgages", fallbackLabel: "Mortgage Solutions" },
+      { href: "/services/", labelKey: "footer_all_services", fallbackLabel: "All Services" },
+    ],
+  },
+  { headingKey: "footer_rates_heading", heading: "Rates & Calculators", links: RATES_TOOLS_LINKS },
+  { headingKey: "footer_resources_heading", heading: "Resources", links: INSIGHTS_LINKS },
+  { headingKey: "footer_company_heading", heading: "Company", links: ABOUT_LINKS },
 ];
